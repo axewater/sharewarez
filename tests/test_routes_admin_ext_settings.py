@@ -251,7 +251,7 @@ class TestSettingsRoutes:
     def test_get_settings_requires_admin(self, client, regular_user):
         """Test that GET settings requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/settings')
@@ -260,7 +260,7 @@ class TestSettingsRoutes:
     def test_get_settings_success(self, client, admin_user, global_settings):
         """Test successful GET settings request."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/new_server_settings')
@@ -274,7 +274,7 @@ class TestSettingsRoutes:
     def test_update_settings_requires_admin(self, client, regular_user):
         """Test that POST settings requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/settings', json={'test': 'data'})
@@ -283,7 +283,7 @@ class TestSettingsRoutes:
     def test_update_settings_invalid_json(self, client, admin_user):
         """Test POST settings with invalid JSON."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/settings', data='invalid json')
@@ -294,7 +294,7 @@ class TestSettingsRoutes:
     def test_update_settings_no_data(self, client, admin_user):
         """Test POST settings with no data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Test with empty JSON object
@@ -306,7 +306,7 @@ class TestSettingsRoutes:
     def test_update_settings_validation_errors(self, client, admin_user):
         """Test POST settings with validation errors."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         invalid_data = {'scanThreadCount': 10}  # Invalid value
@@ -321,7 +321,7 @@ class TestSettingsRoutes:
                                    client, admin_user, db_session, clean_settings):
         """Test successful settings update."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         valid_data = {
@@ -354,7 +354,7 @@ class TestSettingsRoutes:
         mock_commit.side_effect = Exception('Database error')
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         valid_data = {'showSystemLogo': False}
@@ -371,7 +371,7 @@ class TestLegacyRouteHandler:
     def test_legacy_route_get(self, client, admin_user, global_settings):
         """Test legacy route with GET method."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/new_server_settings')
@@ -383,7 +383,7 @@ class TestLegacyRouteHandler:
                              client, admin_user, clean_settings):
         """Test legacy route with POST method."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         valid_data = {'showSystemLogo': False}
@@ -400,7 +400,7 @@ class TestSettingsIntegration:
                                       client, admin_user, db_session, clean_settings):
         """Test complete settings workflow from GET to POST."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Step 1: GET initial settings
@@ -440,7 +440,7 @@ class TestSettingsIntegration:
     def test_settings_persistence(self, client, admin_user, db_session, clean_settings):
         """Test that settings persist across requests."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Create initial settings

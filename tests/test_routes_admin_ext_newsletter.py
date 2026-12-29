@@ -155,7 +155,7 @@ class TestNewsletterRoute:
     def test_newsletter_requires_admin(self, client, regular_user):
         """Test that newsletter page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter')
@@ -164,7 +164,7 @@ class TestNewsletterRoute:
     def test_newsletter_smtp_not_enabled(self, client, admin_user, global_settings_smtp_disabled):
         """Test newsletter page when SMTP is not enabled."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter', follow_redirects=True)
@@ -174,7 +174,7 @@ class TestNewsletterRoute:
     def test_newsletter_feature_disabled(self, client, admin_user, global_settings_newsletter_disabled):
         """Test newsletter page when newsletter feature is disabled."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter', follow_redirects=True)
@@ -184,7 +184,7 @@ class TestNewsletterRoute:
     def test_newsletter_no_sender_configured(self, client, admin_user, global_settings_no_sender):
         """Test newsletter page when no default sender is configured."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter', follow_redirects=True)
@@ -194,7 +194,7 @@ class TestNewsletterRoute:
     def test_newsletter_get_request_success(self, client, admin_user, global_settings_smtp_enabled, sample_newsletter):
         """Test successful GET request to newsletter page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter')
@@ -206,7 +206,7 @@ class TestNewsletterRoute:
     def test_newsletter_post_success(self, mock_mail_send, client, admin_user, global_settings_smtp_enabled, db_session):
         """Test successful newsletter sending via POST."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Clear existing newsletters
@@ -241,7 +241,7 @@ class TestNewsletterRoute:
         mock_mail_send.side_effect = Exception('SMTP connection failed')
 
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Clear existing newsletters
@@ -268,7 +268,7 @@ class TestNewsletterRoute:
     def test_newsletter_post_invalid_form(self, client, admin_user, global_settings_smtp_enabled):
         """Test POST with invalid form data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Missing required fields
@@ -294,7 +294,7 @@ class TestViewNewsletterRoute:
     def test_view_newsletter_requires_admin(self, client, regular_user):
         """Test that view newsletter page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter/1')
@@ -303,7 +303,7 @@ class TestViewNewsletterRoute:
     def test_view_newsletter_success(self, client, admin_user, sample_newsletter):
         """Test successful viewing of a newsletter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get(f'/admin/newsletter/{sample_newsletter.id}')
@@ -314,7 +314,7 @@ class TestViewNewsletterRoute:
     def test_view_newsletter_not_found(self, client, admin_user, global_settings_smtp_enabled):
         """Test viewing a non-existent newsletter returns 404."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/newsletter/99999')
@@ -328,7 +328,7 @@ class TestNewsletterIntegration:
     def test_newsletter_workflow_complete(self, mock_mail_send, client, admin_user, global_settings_smtp_enabled, db_session):
         """Test complete newsletter workflow from creation to viewing."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Clear existing newsletters
@@ -368,7 +368,7 @@ class TestNewsletterIntegration:
     def test_newsletter_recipients_parsing(self, client, admin_user, global_settings_smtp_enabled, db_session):
         """Test that recipients are properly parsed from comma-separated string."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Clear existing newsletters

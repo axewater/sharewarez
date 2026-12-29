@@ -62,7 +62,7 @@ class TestLoadUser:
     def test_load_user_existing_user(self, app, db_session, test_user):
         """Test loading an existing user by ID."""
         with app.app_context():
-            loaded_user = load_user(test_user.id)
+            loaded_user = load_user(test_user.get_id())
             assert loaded_user is not None
             assert loaded_user.id == test_user.id
             assert loaded_user.name == test_user.name
@@ -74,11 +74,12 @@ class TestLoadUser:
             loaded_user = load_user(99999)
             assert loaded_user is None
     
-    def test_load_user_invalid_id_format(self, app, db_session):
-        """Test loading with invalid ID format raises ValueError."""
+    def test_load_user_invalid_id_format(self, app, db_session, test_user):
+        """Malformed IDs, and bare IDs without a password fingerprint, are not logged in."""
         with app.app_context():
-            with pytest.raises(ValueError):
-                load_user('invalid_id')
+            for bad in ('invalid_id', '', '.', 'é.é', str(test_user.id),
+                        f'{test_user.id}.', f'{test_user.id}.é', f'{test_user.id}.{"0" * 32}'):
+                assert load_user(bad) is None
 
 
 class TestAuthenticateAndRedirect:

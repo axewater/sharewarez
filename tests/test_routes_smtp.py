@@ -103,7 +103,7 @@ class TestSmtpSettings:
     def test_get_requires_admin(self, client, test_user):
         """Test that GET request requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/smtp_settings')
@@ -119,7 +119,7 @@ class TestSmtpSettings:
         mock_render.return_value = 'rendered template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/smtp_settings')
@@ -144,7 +144,7 @@ class TestSmtpSettings:
         mock_render.return_value = 'rendered template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/smtp_settings')
@@ -165,7 +165,7 @@ class TestSmtpSettings:
     def test_post_requires_admin(self, client, test_user):
         """Test that POST request requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/smtp_settings', json={})
@@ -178,7 +178,7 @@ class TestSmtpSettings:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -216,7 +216,7 @@ class TestSmtpSettings:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -255,7 +255,7 @@ class TestSmtpSettings:
         test_settings = create_test_settings(db_session)
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -286,7 +286,7 @@ class TestSmtpSettings:
     def test_post_smtp_enabled_missing_server(self, client, admin_user, db_session):
         """Test POST request with SMTP enabled but missing server."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -307,7 +307,7 @@ class TestSmtpSettings:
     def test_post_smtp_enabled_missing_port(self, client, admin_user, db_session):
         """Test POST request with SMTP enabled but missing port."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -328,7 +328,7 @@ class TestSmtpSettings:
     def test_post_smtp_enabled_missing_username(self, client, admin_user, db_session):
         """Test POST request with SMTP enabled but missing username."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -349,7 +349,7 @@ class TestSmtpSettings:
     def test_post_smtp_enabled_missing_password(self, client, admin_user, db_session):
         """Test POST request with SMTP enabled but missing password."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -370,7 +370,7 @@ class TestSmtpSettings:
     def test_post_smtp_enabled_missing_default_sender(self, client, admin_user, db_session):
         """Test POST request with SMTP enabled but missing default sender."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -391,7 +391,7 @@ class TestSmtpSettings:
     def test_post_invalid_port_number_string(self, client, admin_user, db_session):
         """Test POST request with invalid port number (string)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -413,7 +413,7 @@ class TestSmtpSettings:
     def test_post_invalid_port_number_negative(self, client, admin_user, db_session):
         """Test POST request with invalid port number (negative)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -435,7 +435,7 @@ class TestSmtpSettings:
     def test_post_invalid_port_number_too_high(self, client, admin_user, db_session):
         """Test POST request with invalid port number (too high)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -457,7 +457,7 @@ class TestSmtpSettings:
     def test_post_database_commit_error(self, client, admin_user, db_session):
         """Test POST request with database commit error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -476,7 +476,7 @@ class TestSmtpSettings:
     def test_post_defaults_smtp_use_tls_true(self, client, admin_user, db_session):
         """Test POST request defaults smtp_use_tls to True."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -498,7 +498,7 @@ class TestSmtpSettings:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {
@@ -525,7 +525,7 @@ class TestSmtpTest:
     def test_post_requires_admin(self, client, test_user):
         """Test that POST request requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/smtp_test')
@@ -538,7 +538,7 @@ class TestSmtpTest:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/smtp_test')
@@ -566,7 +566,7 @@ class TestSmtpTest:
         mock_smtp_tester_class.return_value = mock_tester
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/smtp_test')
@@ -601,7 +601,7 @@ class TestSmtpTest:
         mock_smtp_tester_class.return_value = mock_tester
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/smtp_test')
@@ -637,7 +637,7 @@ class TestSmtpTest:
         mock_smtp_tester_class.return_value = mock_tester
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/smtp_test')

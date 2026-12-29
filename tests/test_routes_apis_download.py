@@ -117,7 +117,7 @@ class TestDeleteDownloadRequest:
     def test_delete_requires_admin(self, client, regular_user):
         """Test that delete_download requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/delete_download/1')
@@ -126,7 +126,7 @@ class TestDeleteDownloadRequest:
     def test_delete_invalid_request_id_negative(self, client, admin_user):
         """Test deletion with negative request ID - Flask routing returns 404."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/delete_download/-1')
@@ -135,7 +135,7 @@ class TestDeleteDownloadRequest:
     def test_delete_invalid_request_id_zero(self, client, admin_user):
         """Test deletion with zero request ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/delete_download/0')
@@ -148,7 +148,7 @@ class TestDeleteDownloadRequest:
     def test_delete_nonexistent_request(self, client, admin_user):
         """Test deletion of non-existent download request."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/delete_download/99999')
@@ -157,7 +157,7 @@ class TestDeleteDownloadRequest:
     def test_delete_request_without_zip_file(self, client, admin_user, sample_download_request):
         """Test successful deletion of download request."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.delete(f'/api/delete_download/{sample_download_request.id}')
@@ -173,7 +173,7 @@ class TestDeleteDownloadRequest:
         sample_download_request.zip_file_path = '/some/old/path.zip'
 
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.delete(f'/api/delete_download/{sample_download_request.id}')
@@ -189,7 +189,7 @@ class TestDeleteDownloadRequest:
         sample_download_request.zip_file_path = '/external/path/file.zip'
 
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.delete(f'/api/delete_download/{sample_download_request.id}')
@@ -204,7 +204,7 @@ class TestDeleteDownloadRequest:
         sample_download_request.zip_file_path = '/some/file.zip'
 
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.delete(f'/api/delete_download/{sample_download_request.id}')
@@ -220,7 +220,7 @@ class TestDeleteDownloadRequest:
         mock_db.session.delete.side_effect = Exception("Database error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete(f'/api/delete_download/{sample_download_request.id}')
@@ -234,7 +234,7 @@ class TestDeleteDownloadRequest:
     def test_delete_request_logging(self, mock_log, client, admin_user, sample_download_request):
         """Test that proper logging occurs during deletion."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete(f'/api/delete_download/{sample_download_request.id}')

@@ -104,7 +104,7 @@ class TestManageDownloadsRoute:
     def test_manage_downloads_requires_admin_login(self, client, regular_user):
         """Test that manage downloads requires admin login."""
         with client.session_transaction() as session:
-            session['_user_id'] = str(regular_user.id)
+            session['_user_id'] = regular_user.get_id()
         
         response = client.get('/admin/manage-downloads')
         assert response.status_code == 302  # Should redirect due to lack of admin access
@@ -112,7 +112,7 @@ class TestManageDownloadsRoute:
     def test_manage_downloads_admin_access(self, client, admin_user):
         """Test that admin can access manage downloads page."""
         with client.session_transaction() as session:
-            session['_user_id'] = str(admin_user.id)
+            session['_user_id'] = admin_user.get_id()
 
         response = client.get('/admin/manage-downloads')
         assert response.status_code == 200
@@ -121,7 +121,7 @@ class TestManageDownloadsRoute:
     def test_manage_downloads_displays_data(self, client, admin_user, sample_download_request):
         """Test that manage downloads displays download requests."""
         with client.session_transaction() as session:
-            session['_user_id'] = str(admin_user.id)
+            session['_user_id'] = admin_user.get_id()
 
         response = client.get('/admin/manage-downloads')
         assert response.status_code == 200
@@ -138,7 +138,7 @@ class TestDeleteDownloadRequestRoute:
     def test_delete_requires_admin_login(self, client, regular_user, sample_download_request):
         """Test that delete requires admin login."""
         with client.session_transaction() as session:
-            session['_user_id'] = str(regular_user.id)
+            session['_user_id'] = regular_user.get_id()
         
         response = client.post(f'/delete_download_request/{sample_download_request.id}')
         assert response.status_code == 302  # Should redirect due to lack of admin access
@@ -147,7 +147,7 @@ class TestDeleteDownloadRequestRoute:
     def test_delete_download_request_success(self, mock_log, client, admin_user, sample_download_request, app):
         """Test successful deletion of download request."""
         with client.session_transaction() as session:
-            session['_user_id'] = str(admin_user.id)
+            session['_user_id'] = admin_user.get_id()
 
         response = client.post(f'/delete_download_request/{sample_download_request.id}')
         assert response.status_code == 302  # Should redirect
@@ -163,7 +163,7 @@ class TestDeleteDownloadRequestRoute:
     def test_delete_nonexistent_download_request(self, client, admin_user):
         """Test deletion of non-existent download request."""
         with client.session_transaction() as session:
-            session['_user_id'] = str(admin_user.id)
+            session['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_download_request/99999')
         assert response.status_code == 302  # Should redirect
@@ -182,7 +182,7 @@ class TestDeleteDownloadRequestRoute:
         db_session.commit()
         
         with client.session_transaction() as session:
-            session['_user_id'] = str(admin_user.id)
+            session['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/delete_download_request/{download_request.id}')
         assert response.status_code == 302
@@ -221,7 +221,7 @@ class TestIntegration:
         db_session.commit()
         
         with client.session_transaction() as session:
-            session['_user_id'] = str(admin_user.id)
+            session['_user_id'] = admin_user.get_id()
         
         # 1. View manage downloads page
         response = client.get('/admin/manage-downloads')

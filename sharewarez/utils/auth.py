@@ -9,7 +9,7 @@ from sharewarez import login_manager
 
 @login_manager.user_loader
 def load_user(user_id):
-    return db.session.get(User, int(user_id))
+    return User.load_from_session_id(user_id)
 
 def _authenticate_and_redirect(username, password):
     user = db.session.execute(select(User).filter(func.lower(User.name) == func.lower(username))).scalars().first()

@@ -203,7 +203,7 @@ class TestManageThemesRoute:
     def test_manage_themes_requires_admin(self, client, regular_user):
         """Test that manage themes page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/themes')
@@ -213,7 +213,7 @@ class TestManageThemesRoute:
     def test_manage_themes_admin_access_get(self, client, admin_user):
         """Test that admin can access themes management page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_admin_ext.themes.ThemeManager') as mock_theme_manager:
@@ -231,7 +231,7 @@ class TestManageThemesRoute:
                                                  client, admin_user, sample_theme_data):
         """Test upload folder creation when it doesn't exist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior
@@ -262,7 +262,7 @@ class TestManageThemesRoute:
                                                        client, admin_user, sample_theme_data):
         """Test error handling when upload folder creation fails."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior with mkdir failure
@@ -289,7 +289,7 @@ class TestManageThemesRoute:
     def test_manage_themes_successful_upload(self, mock_path, mock_theme_manager, client, admin_user, sample_theme_data):
         """Test successful theme upload."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior - folder exists
@@ -317,7 +317,7 @@ class TestManageThemesRoute:
     def test_manage_themes_upload_failure(self, mock_path, mock_theme_manager, client, admin_user, sample_theme_data):
         """Test theme upload failure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior - folder exists
@@ -344,7 +344,7 @@ class TestManageThemesRoute:
     def test_manage_themes_upload_value_error(self, mock_path, mock_theme_manager, client, admin_user, sample_theme_data):
         """Test theme upload with ValueError."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior - folder exists
@@ -371,7 +371,7 @@ class TestManageThemesRoute:
     def test_manage_themes_upload_unexpected_error(self, mock_path, mock_theme_manager, client, admin_user, sample_theme_data):
         """Test theme upload with unexpected error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior - folder exists
@@ -399,7 +399,7 @@ class TestManageThemesRoute:
     def test_manage_themes_file_too_large(self, mock_path, mock_theme_manager, mock_validate, client, admin_user, sample_theme_data):
         """Test theme upload with file too large."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock Path behavior - folder exists
@@ -438,7 +438,7 @@ class TestThemeReadmeRoute:
     def test_theme_readme_requires_admin(self, client, regular_user):
         """Test that theme readme page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/themes/readme')
@@ -448,7 +448,7 @@ class TestThemeReadmeRoute:
     def test_theme_readme_admin_access(self, client, admin_user):
         """Test that admin can access theme readme page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/themes/readme')
@@ -457,7 +457,7 @@ class TestThemeReadmeRoute:
     def test_theme_readme_get_method_only(self, client, admin_user):
         """Test that theme readme only accepts GET requests."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # GET should work
@@ -481,7 +481,7 @@ class TestDeleteThemeRoute:
     def test_delete_theme_requires_admin(self, client, regular_user):
         """Test that delete theme requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/themes/delete/test_theme')
@@ -492,7 +492,7 @@ class TestDeleteThemeRoute:
     def test_delete_theme_success(self, mock_theme_manager, client, admin_user):
         """Test successful theme deletion."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         mock_instance = MagicMock()
@@ -506,7 +506,7 @@ class TestDeleteThemeRoute:
     def test_delete_theme_value_error(self, mock_theme_manager, client, admin_user):
         """Test theme deletion with ValueError."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         mock_instance = MagicMock()
@@ -520,7 +520,7 @@ class TestDeleteThemeRoute:
     def test_delete_theme_unexpected_error(self, mock_theme_manager, client, admin_user):
         """Test theme deletion with unexpected error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         mock_instance = MagicMock()
@@ -533,7 +533,7 @@ class TestDeleteThemeRoute:
     def test_delete_theme_post_method_only(self, client, admin_user):
         """Test that delete theme only accepts POST requests."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # GET should not be allowed
@@ -553,7 +553,7 @@ class TestResetDefaultThemesRoute:
     def test_reset_default_themes_requires_admin(self, client, regular_user):
         """Test that reset default themes requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/themes/reset')
@@ -565,7 +565,7 @@ class TestResetDefaultThemesRoute:
     def test_reset_default_themes_missing_source(self, mock_exists, mock_log, client, admin_user):
         """Test reset default themes when source directory is missing."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         mock_exists.return_value = False
@@ -582,7 +582,7 @@ class TestResetDefaultThemesRoute:
     def test_reset_default_themes_success(self, mock_mkdir, mock_exists, mock_rmtree, mock_copytree, mock_log, client, admin_user):
         """Test successful reset of default themes."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         mock_exists.return_value = True
@@ -598,7 +598,7 @@ class TestResetDefaultThemesRoute:
     def test_reset_default_themes_copy_failure(self, mock_exists, mock_copytree, mock_log, client, admin_user):
         """Test reset default themes with failure during copying."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         mock_exists.return_value = True
@@ -613,7 +613,7 @@ class TestResetDefaultThemesRoute:
     def test_reset_default_themes_unexpected_error(self, mock_exists, mock_log, client, admin_user):
         """Test reset default themes with unexpected error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         mock_exists.side_effect = Exception("Unexpected error")
@@ -625,7 +625,7 @@ class TestResetDefaultThemesRoute:
     def test_reset_default_themes_post_method_only(self, client, admin_user):
         """Test that reset default themes only accepts POST requests."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # GET should not be allowed
@@ -660,7 +660,7 @@ class TestThemeRoutesIntegration:
     def test_theme_routes_require_admin_role(self, client, regular_user):
         """Test that all theme routes require admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         routes = [
@@ -678,7 +678,7 @@ class TestThemeRoutesIntegration:
     def test_theme_workflow_complete(self, mock_theme_manager, client, admin_user, sample_theme_data):
         """Test complete theme management workflow."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         mock_instance = MagicMock()

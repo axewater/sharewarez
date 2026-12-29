@@ -118,7 +118,7 @@ class TestStatisticsRoutes:
     def test_statistics_page_regular_user(self, client, regular_user):
         """Test regular user access to statistics page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics')
@@ -128,7 +128,7 @@ class TestStatisticsRoutes:
     def test_statistics_data_regular_user(self, client, regular_user):
         """Test regular user access to statistics data endpoint."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics/data')
@@ -138,7 +138,7 @@ class TestStatisticsRoutes:
     def test_statistics_page_admin_user(self, client, admin_user):
         """Test admin user access to statistics page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics')
@@ -151,7 +151,7 @@ class TestStatisticsRoutes:
         mock_stats.return_value = sample_statistics_data
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics/data')
@@ -172,7 +172,7 @@ class TestStatisticsRoutes:
         mock_stats.return_value = sample_statistics_data
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics/data')
@@ -201,7 +201,7 @@ class TestStatisticsRoutes:
         mock_stats.return_value = empty_stats
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics/data')
@@ -253,7 +253,7 @@ class TestStatisticsIntegration:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/statistics/data')
@@ -277,7 +277,7 @@ class TestStatisticsIntegration:
         mock_stats.side_effect = Exception("Database error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Should handle the exception gracefully (it propagates up)

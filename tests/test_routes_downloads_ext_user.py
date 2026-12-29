@@ -92,7 +92,7 @@ class TestDownloadsRoute:
     def test_downloads_route_authenticated_user(self, client, authenticated_user, sample_download_request):
         """Test downloads route for authenticated user shows their downloads."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/downloads')
@@ -114,7 +114,7 @@ class TestDownloadsRoute:
         
         # Login as regular user
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/downloads')
@@ -139,7 +139,7 @@ class TestDeleteDownloadRoute:
     def test_delete_download_invalid_id(self, client, authenticated_user):
         """Test deletion with invalid download ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/delete_download/invalid')
@@ -162,7 +162,7 @@ class TestDeleteDownloadRoute:
         
         # Try to delete admin's download as regular user
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.post(f'/delete_download/{admin_download.id}')
@@ -178,7 +178,7 @@ class TestDeleteDownloadRoute:
         """Test successful deletion of download request (no file management)."""
         with app.app_context():
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(authenticated_user.id)
+                sess['_user_id'] = authenticated_user.get_id()
                 sess['_fresh'] = True
 
             response = client.post(f'/delete_download/{sample_download_request.id}')
@@ -203,7 +203,7 @@ class TestDeleteDownloadRoute:
 
         with app.app_context():
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(authenticated_user.id)
+                sess['_user_id'] = authenticated_user.get_id()
                 sess['_fresh'] = True
 
             response = client.post(f'/delete_download/{sample_download_request.id}')
@@ -218,7 +218,7 @@ class TestDeleteDownloadRoute:
         """Test deletion succeeds without file operations."""
         with app.app_context():
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(authenticated_user.id)
+                sess['_user_id'] = authenticated_user.get_id()
                 sess['_fresh'] = True
 
             response = client.post(f'/delete_download/{sample_download_request.id}')
@@ -246,7 +246,7 @@ class TestCheckDownloadStatusRoute:
     def test_check_status_invalid_id(self, client, authenticated_user):
         """Test status check with invalid download ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/check_download_status/invalid')
@@ -266,7 +266,7 @@ class TestCheckDownloadStatusRoute:
     def test_check_status_successful(self, client, authenticated_user, sample_download_request):
         """Test successful status check for own download."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/check_download_status/{sample_download_request.id}')
@@ -292,7 +292,7 @@ class TestCheckDownloadStatusRoute:
         
         # Try to check admin's download status as regular user
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/check_download_status/{admin_download.id}')
@@ -311,7 +311,7 @@ class TestCheckDownloadStatusRoute:
     def test_check_status_nonexistent_download(self, client, authenticated_user):
         """Test status check for nonexistent download."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/check_download_status/99999')
@@ -338,7 +338,7 @@ class TestSecurityLogging:
         """Test that audit logs are created for successful operations."""
         with app.app_context():
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(authenticated_user.id)
+                sess['_user_id'] = authenticated_user.get_id()
                 sess['_fresh'] = True
 
             # Clear existing logs
@@ -360,7 +360,7 @@ class TestSecurityLogging:
     def test_security_logs_created_for_violations(self, client, authenticated_user):
         """Test that security logs are created for security violations."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(authenticated_user.id)
+            sess['_user_id'] = authenticated_user.get_id()
             sess['_fresh'] = True
         
         # Clear existing logs

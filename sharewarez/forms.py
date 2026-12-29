@@ -112,6 +112,12 @@ class UserPasswordForm(FlaskForm):
     cancel = SubmitField('Cancel')
 
 
+class ChangePasswordForm(UserPasswordForm):
+    """Password change for a logged-in user. The reset-by-email flow uses
+    UserPasswordForm instead, because there the emailed token is the proof."""
+    current_password = PasswordField('Current Password', validators=[DataRequired()])
+
+
 class NewsletterForm(FlaskForm):
     subject = StringField('Subject', validators=[DataRequired()])
     content = TextAreaField('Content', validators=[DataRequired()])

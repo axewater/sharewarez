@@ -6,6 +6,8 @@ from sqlalchemy.orm import relationship
 from sqlalchemy.types import TypeDecorator, TEXT
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
+from flask import current_app
+import hashlib, hmac
 import uuid, json
 from uuid import uuid4
 from datetime import datetime, timedelta, timezone
@@ -308,7 +310,31 @@ class User(db.Model):
         return False
 
     def get_id(self):
-        return str(self.id)
+        """Session and remember-me identifier, tied to the current password.
+
+        Every password change produces a new hash, so cookies issued before it
+        stop matching and load_from_session_id() rejects them. Keyed with
+        SECRET_KEY because session cookies are signed, not encrypted.
+        """
+        fingerprint = hmac.new(
+            current_app.config['SECRET_KEY'].encode(),
+            (self.password_hash or '').encode(),
+            hashlib.sha256,
+        ).hexdigest()[:32]
+        return f'{self.id}.{fingerprint}'
+
+    @classmethod
+    def load_from_session_id(cls, session_id):
+        """Return the user a get_id() value belongs to, or None if it is
+        malformed or was issued before the user's last password change."""
+        session_id = str(session_id)
+        user_id = session_id.partition('.')[0]
+        if not (user_id.isascii() and user_id.isdigit()):
+            return None
+        user = db.session.get(cls, int(user_id))
+        if user is None or not hmac.compare_digest(user.get_id().encode(), session_id.encode()):
+            return None
+        return user
 
     @staticmethod
     def is_username_reserved(username):

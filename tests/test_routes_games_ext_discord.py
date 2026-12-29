@@ -7,6 +7,13 @@ from sharewarez.models import User, GlobalSettings, Game, Library
 from sqlalchemy import select
 
 
+def session_id(app, user_id):
+    """Session identifier Flask-Login stores for the user with this ID."""
+    with app.app_context():
+        return db.session.get(User, user_id).get_id()
+
+
+
 class TestDiscordNotificationRoute:
     """Test class for Discord notification route functionality."""
     
@@ -104,7 +111,7 @@ class TestDiscordNotificationRoute:
     def test_trigger_discord_notification_requires_admin(self, client, regular_user, app):
         """Test that the route requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user)
+            sess['_user_id'] = session_id(app, regular_user)
             sess['_fresh'] = True
             
         response = client.post('/trigger_discord_notification/test-uuid')
@@ -126,7 +133,7 @@ class TestDiscordNotificationRoute:
             db.session.commit()
             
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user)
+            sess['_user_id'] = session_id(app, admin_user)
             sess['_fresh'] = True
             
         response = client.post('/trigger_discord_notification/test-uuid')
@@ -150,7 +157,7 @@ class TestDiscordNotificationRoute:
             
             # Setup session INSIDE the context
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(admin_user)
+                sess['_user_id'] = session_id(app, admin_user)
                 sess['_fresh'] = True
             
             # Make request INSIDE the context
@@ -175,7 +182,7 @@ class TestDiscordNotificationRoute:
             
             # Setup session INSIDE the context
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(admin_user)
+                sess['_user_id'] = session_id(app, admin_user)
                 sess['_fresh'] = True
             
             # Make request INSIDE the context
@@ -200,7 +207,7 @@ class TestDiscordNotificationRoute:
             
             # Setup session INSIDE the context
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(admin_user)
+                sess['_user_id'] = session_id(app, admin_user)
                 sess['_fresh'] = True
             
             # Make request INSIDE the context
@@ -229,7 +236,7 @@ class TestDiscordNotificationRoute:
             
             # Setup session INSIDE the context
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(admin_user)
+                sess['_user_id'] = session_id(app, admin_user)
                 sess['_fresh'] = True
             
             # Make request INSIDE the context

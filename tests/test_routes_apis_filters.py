@@ -173,7 +173,7 @@ class TestFiltersAPISuccessful:
     def test_get_genres_success(self, client, regular_user, sample_genres):
         """Test successful retrieval of genres."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/genres')
@@ -197,7 +197,7 @@ class TestFiltersAPISuccessful:
     def test_get_themes_success(self, client, regular_user, sample_themes):
         """Test successful retrieval of themes."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/themes')
@@ -215,7 +215,7 @@ class TestFiltersAPISuccessful:
     def test_get_game_modes_success(self, client, regular_user, sample_game_modes):
         """Test successful retrieval of game modes."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/game_modes')
@@ -233,7 +233,7 @@ class TestFiltersAPISuccessful:
     def test_get_player_perspectives_success(self, client, regular_user, sample_player_perspectives):
         """Test successful retrieval of player perspectives."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/player_perspectives')
@@ -260,7 +260,7 @@ class TestFiltersAPIEmptyDatabase:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/genres')
@@ -278,7 +278,7 @@ class TestFiltersAPIEmptyDatabase:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/themes')
@@ -296,7 +296,7 @@ class TestFiltersAPIEmptyDatabase:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/game_modes')
@@ -314,7 +314,7 @@ class TestFiltersAPIEmptyDatabase:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/player_perspectives')
@@ -334,7 +334,7 @@ class TestFiltersAPIErrorHandling:
         mock_execute.side_effect = SQLAlchemyError("Database connection failed")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/genres')
@@ -350,7 +350,7 @@ class TestFiltersAPIErrorHandling:
         mock_execute.side_effect = Exception("Unexpected error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/themes')
@@ -366,7 +366,7 @@ class TestFiltersAPIErrorHandling:
         mock_execute.side_effect = SQLAlchemyError("Table not found")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/game_modes')
@@ -382,7 +382,7 @@ class TestFiltersAPIErrorHandling:
         mock_execute.side_effect = Exception("Memory error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/player_perspectives')
@@ -403,7 +403,7 @@ class TestFiltersAPILogging:
         mock_execute.side_effect = SQLAlchemyError("Connection timeout")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/themes')
@@ -427,7 +427,7 @@ class TestFiltersAPIResponseFormat:
     def test_successful_response_structure(self, client, regular_user, sample_genres):
         """Test that successful responses have correct structure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/genres')
@@ -450,7 +450,7 @@ class TestFiltersAPIResponseFormat:
         mock_execute.side_effect = SQLAlchemyError("Test error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/genres')

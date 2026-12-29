@@ -297,6 +297,10 @@ def manage_user_api(user_id):
         
         # Handle password change
         if data.get('password'):
+            # Own password goes through /settings_password, which asks for the current one
+            if current_user.id == user_id:
+                db.session.rollback()
+                return jsonify({'success': False, 'message': 'Change your own password from your account settings'}), 403
             password = data['password']
             if not isinstance(password, str) or not password.strip():
                 return jsonify({'success': False, 'message': 'Invalid password provided'}), 400

@@ -77,7 +77,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_requires_admin(self, client, regular_user):
         """Test that IGDB settings requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/igdb_settings')
@@ -87,7 +87,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_get_admin_access(self, client, admin_user):
         """Test that admin can access IGDB settings page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/igdb_settings')
@@ -96,7 +96,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_get_with_existing_settings(self, client, admin_user, clean_global_settings):
         """Test GET request displays existing IGDB settings."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/igdb_settings')
@@ -108,7 +108,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_get_no_existing_settings(self, client, admin_user):
         """Test GET request when no settings exist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/igdb_settings')
@@ -117,7 +117,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_post_create_new_settings(self, client, admin_user, clean_db):
         """Test POST request creates new settings when none exist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         test_data = {
@@ -143,7 +143,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_post_update_existing_settings(self, client, admin_user, clean_global_settings):
         """Test POST request updates existing settings."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         test_data = {
@@ -167,7 +167,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_post_partial_data(self, client, admin_user, clean_db):
         """Test POST request with partial data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         test_data = {
@@ -191,7 +191,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_post_empty_data(self, client, admin_user):
         """Test POST request with empty data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/igdb_settings', 
@@ -208,7 +208,7 @@ class TestIGDBSettingsRoute:
         mock_commit.side_effect = Exception("Database error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         test_data = {
@@ -228,7 +228,7 @@ class TestIGDBSettingsRoute:
     def test_igdb_settings_post_invalid_json(self, client, admin_user):
         """Test POST request with invalid JSON."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/igdb_settings', 
@@ -250,7 +250,7 @@ class TestIGDBTestRoute:
     def test_test_igdb_requires_admin(self, client, regular_user):
         """Test that IGDB test requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_igdb')
@@ -260,7 +260,7 @@ class TestIGDBTestRoute:
     def test_test_igdb_no_settings(self, client, admin_user):
         """Test IGDB test when no settings exist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_igdb')
@@ -277,7 +277,7 @@ class TestIGDBTestRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_igdb')
@@ -293,7 +293,7 @@ class TestIGDBTestRoute:
         mock_api_request.return_value = [{'name': 'Test Game'}]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_igdb')
@@ -319,7 +319,7 @@ class TestIGDBTestRoute:
         mock_api_request.return_value = {'error': 'Invalid response'}
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_igdb')
@@ -335,7 +335,7 @@ class TestIGDBTestRoute:
         mock_api_request.side_effect = Exception("API connection failed")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_igdb')
@@ -347,7 +347,7 @@ class TestIGDBTestRoute:
     def test_test_igdb_get_method_not_allowed(self, client, admin_user):
         """Test that GET method is not allowed for IGDB test."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/test_igdb')
@@ -359,7 +359,7 @@ class TestIGDBIntegration:
     def test_igdb_settings_and_test_workflow(self, client, admin_user):
         """Test complete workflow: set settings then test them."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # First, set IGDB settings
@@ -394,7 +394,7 @@ class TestIGDBIntegration:
         original_timestamp = clean_global_settings.igdb_last_tested
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Small delay to ensure timestamp difference
@@ -411,7 +411,7 @@ class TestIGDBIntegration:
     def test_igdb_settings_persistence(self, client, admin_user, clean_db):
         """Test that IGDB settings persist correctly."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Set settings

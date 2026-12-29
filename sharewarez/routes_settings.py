@@ -3,8 +3,8 @@ from PIL import Image as PILImage
 from werkzeug.utils import secure_filename
 from uuid import uuid4
 from flask import Blueprint, render_template, redirect, url_for, request, flash, current_app, jsonify
-from flask_login import login_required, current_user
-from sharewarez.forms import EditProfileForm, UserPasswordForm, UserPreferencesForm
+from flask_login import login_required, login_user, current_user
+from sharewarez.forms import EditProfileForm, ChangePasswordForm, UserPreferencesForm
 from sharewarez.models import User, InviteToken, UserPreference
 from sqlalchemy import select, func
 from sharewarez.utils.functions import square_image
@@ -162,13 +162,18 @@ def settings_profile_view():
 @settings_bp.route('/settings_password', methods=['GET', 'POST'])
 @login_required
 def account_pw():
-    form = UserPasswordForm()
+    form = ChangePasswordForm()
     user = db.session.get(User, current_user.id)
 
     if form.validate_on_submit():
+        if not user.check_password(form.current_password.data):
+            flash('Current password is incorrect.', 'error')
+            return redirect(url_for('settings.account_pw'))
         try:
             user.set_password(form.password.data)
             db.session.commit()
+            # The change ended every session of this user; keep this one logged in
+            login_user(user, remember=True)
             flash('Password changed successfully!', 'success')
             print('Password changed successfully for user ID:', current_user.id)
             return redirect(url_for('settings.account_pw'))

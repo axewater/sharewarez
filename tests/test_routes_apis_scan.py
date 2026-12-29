@@ -162,7 +162,7 @@ class TestScanJobsStatus:
     def test_scan_jobs_status_requires_admin(self, client, regular_user):
         """Test that scan_jobs_status requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -172,7 +172,7 @@ class TestScanJobsStatus:
     def test_scan_jobs_status_empty_list(self, client, admin_user):
         """Test scan_jobs_status with no scan jobs."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -185,7 +185,7 @@ class TestScanJobsStatus:
     def test_scan_jobs_status_single_job(self, client, admin_user, sample_scan_job):
         """Test scan_jobs_status with a single scan job."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -227,7 +227,7 @@ class TestScanJobsStatus:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -255,7 +255,7 @@ class TestScanJobsStatus:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -283,7 +283,7 @@ class TestScanJobsStatus:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -312,7 +312,7 @@ class TestScanJobsStatus:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -344,7 +344,7 @@ class TestScanJobsStatus:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/scan_jobs_status')
@@ -372,7 +372,7 @@ class TestUnmatchedFolders:
     def test_unmatched_folders_requires_admin(self, client, regular_user):
         """Test that unmatched_folders requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -382,7 +382,7 @@ class TestUnmatchedFolders:
     def test_unmatched_folders_empty_list(self, client, admin_user):
         """Test unmatched_folders with no unmatched folders."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -395,7 +395,7 @@ class TestUnmatchedFolders:
     def test_unmatched_folders_single_folder(self, client, admin_user, sample_unmatched_folder):
         """Test unmatched_folders with a single unmatched folder."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -416,7 +416,7 @@ class TestUnmatchedFolders:
     def test_unmatched_folders_with_platform_data(self, client, admin_user, sample_unmatched_folder):
         """Test unmatched_folders includes platform data correctly."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -462,7 +462,7 @@ class TestUnmatchedFolders:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -490,7 +490,7 @@ class TestUnmatchedFolders:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock the query to return None platform (simulating edge case)
@@ -532,7 +532,7 @@ class TestUnmatchedFolders:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -565,7 +565,7 @@ class TestUnmatchedFolders:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -615,7 +615,7 @@ class TestUnmatchedFolders:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -664,7 +664,7 @@ class TestUnmatchedFolders:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/unmatched_folders')
@@ -729,7 +729,7 @@ class TestScanApiIntegration:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Test scan jobs status
@@ -756,7 +756,7 @@ class TestScanApiIntegration:
     def test_empty_scan_data_consistency(self, client, admin_user):
         """Test consistent empty responses across both endpoints."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Both endpoints should return empty lists
@@ -777,7 +777,7 @@ class TestScanApiIntegration:
     def test_admin_authentication_consistency(self, client, regular_user):
         """Test that both endpoints consistently require admin authentication."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Both endpoints should redirect due to admin requirement

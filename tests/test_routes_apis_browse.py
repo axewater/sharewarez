@@ -78,7 +78,7 @@ class TestBrowseFoldersSS:
     def test_browse_requires_admin(self, client, regular_user):
         """Test that browse_folders_ss requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss')
@@ -120,7 +120,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss')
@@ -170,7 +170,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss')
@@ -209,7 +209,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss', query_string={'path': request_path})
@@ -246,7 +246,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss', query_string={'path': malicious_path})
@@ -275,7 +275,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss', query_string={'path': 'nonexistent'})
@@ -337,7 +337,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss')
@@ -398,7 +398,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss')
@@ -450,7 +450,7 @@ class TestBrowseFoldersSS:
         
         # Login as admin
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/browse_folders_ss')

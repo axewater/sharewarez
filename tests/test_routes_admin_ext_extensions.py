@@ -50,7 +50,7 @@ class TestExtensionsRoute:
     
     def test_extensions_route_requires_admin(self, client, regular_user):
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/extensions')
@@ -59,7 +59,7 @@ class TestExtensionsRoute:
     
     def test_extensions_route_admin_access(self, client, admin_user):
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/extensions')
@@ -76,7 +76,7 @@ class TestExtensionsRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with client.application.app_context():
@@ -96,7 +96,7 @@ class TestExtensionsRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with client.application.app_context():
@@ -105,7 +105,7 @@ class TestExtensionsRoute:
     
     def test_extensions_empty_allowed_types(self, client, admin_user):
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/extensions')
@@ -118,7 +118,7 @@ class TestExtensionsRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/extensions')
@@ -137,7 +137,7 @@ class TestExtensionsRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/extensions')

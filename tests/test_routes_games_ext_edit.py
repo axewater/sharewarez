@@ -150,7 +150,7 @@ class TestGameEditAuthentication:
     def test_game_edit_requires_admin(self, client, test_user, test_game):
         """Test that game edit route requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/game_edit/{test_game.uuid}')
@@ -159,7 +159,7 @@ class TestGameEditAuthentication:
     def test_game_edit_allows_admin_access(self, client, admin_user, test_game):
         """Test that admin users can access game edit route."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/game_edit/{test_game.uuid}')
@@ -174,7 +174,7 @@ class TestGameEditSecurityValidation:
         form_data['full_disk_path'] = '/etc/passwd'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path') as mock_safe_path:
@@ -215,7 +215,7 @@ class TestGameEditSecurityValidation:
         form_data['url'] = 'https://valid.example.com/game'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -251,7 +251,7 @@ class TestGameEditInputValidation:
         form_data['name'] = 'A' * 300  # Exceeds 255 limit
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -269,7 +269,7 @@ class TestGameEditInputValidation:
         form_data['summary'] = 'A' * 5000  # Exceeds 4096 limit
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -287,7 +287,7 @@ class TestGameEditInputValidation:
         form_data['developer'] = '游戏开发商'  # Chinese characters
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -306,7 +306,7 @@ class TestGameEditInputValidation:
         form_data['publisher'] = 'Разработчик Игр'  # Cyrillic characters
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -325,7 +325,7 @@ class TestGameEditInputValidation:
         form_data['developer'] = 'A' * 300  # Exceeds 255 limit
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -340,7 +340,7 @@ class TestGameEditInputValidation:
         form_data['publisher'] = 'A' * 300  # Exceeds 255 limit
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -355,7 +355,7 @@ class TestGameEditInputValidation:
         form_data['developer'] = '   '  # Only whitespace
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -372,7 +372,7 @@ class TestGameEditErrorHandling:
     def test_scan_job_running_blocks_edit(self, client, admin_user, test_game, form_data):
         """Test that editing is blocked when scan job is running."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_scan_job_running', return_value=True):
@@ -394,7 +394,7 @@ class TestGameEditErrorHandling:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -407,7 +407,7 @@ class TestGameEditErrorHandling:
     def test_file_operation_error_handling(self, client, admin_user, test_game, form_data):
         """Test error handling for file operations."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -421,7 +421,7 @@ class TestGameEditErrorHandling:
     def test_configuration_error_handling(self, client, admin_user, test_game, form_data):
         """Test handling of configuration errors (no allowed base directories)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.get_allowed_base_directories', return_value=[]):
@@ -469,7 +469,7 @@ class TestGameEditLogging:
         form_data['full_disk_path'] = '/malicious/path'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path') as mock_safe_path:
@@ -487,7 +487,7 @@ class TestGameEditLogging:
     def test_audit_logging_for_successful_update(self, client, admin_user, test_game, form_data):
         """Test that audit logging occurs for successful game updates."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -509,7 +509,7 @@ class TestGameEditLogging:
         form_data['full_disk_path'] = sensitive_path
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -531,7 +531,7 @@ class TestGameEditSuccessScenarios:
     def test_successful_game_update(self, client, admin_user, test_game, form_data):
         """Test successful game update with all fields."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -568,7 +568,7 @@ class TestGameEditSuccessScenarios:
         form_data['developer'] = 'Brand New Developer Name'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -589,7 +589,7 @@ class TestGameEditSuccessScenarios:
         form_data['publisher'] = 'Brand New Publisher Name'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -608,7 +608,7 @@ class TestGameEditSuccessScenarios:
     def test_game_edit_get_request_loads_form(self, client, admin_user, test_game):
         """Test that GET request loads the form with existing game data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/game_edit/{test_game.uuid}')
@@ -622,7 +622,7 @@ class TestGameEditSuccessScenarios:
         nonexistent_uuid = str(uuid4())
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/game_edit/{nonexistent_uuid}')
@@ -640,7 +640,7 @@ class TestGameEditFormValidation:
         }
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.current_app.logger') as mock_logger:
@@ -661,7 +661,7 @@ class TestGameEditDatabaseOperations:
         original_date = test_game.date_identified
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.edit.is_safe_path', return_value=(True, None)):
@@ -677,7 +677,7 @@ class TestGameEditDatabaseOperations:
     def test_game_size_calculation_updated(self, client, admin_user, test_game, form_data):
         """Test that game size is recalculated and updated."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         new_size = 5000000

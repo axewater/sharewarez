@@ -62,7 +62,7 @@ class TestDiscordHelp:
     def test_discord_help_requires_admin(self, client, regular_user):
         """Test that discord_help requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discord_help')
@@ -71,7 +71,7 @@ class TestDiscordHelp:
     def test_discord_help_renders_for_admin(self, client, admin_user):
         """Test that discord_help renders correctly for admin users."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discord_help')
@@ -90,7 +90,7 @@ class TestDiscordSettings:
     def test_discord_settings_get_requires_admin(self, client, regular_user):
         """Test that discord_settings GET requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discord_settings')
@@ -103,7 +103,7 @@ class TestDiscordSettings:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discord_settings')
@@ -131,7 +131,7 @@ class TestDiscordSettings:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discord_settings')
@@ -149,7 +149,7 @@ class TestDiscordSettings:
     def test_discord_settings_post_requires_admin(self, client, regular_user):
         """Test that discord_settings POST requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/discord_settings', data={})
@@ -165,7 +165,7 @@ class TestDiscordSettings:
         mock_avatar_val.return_value = (True, "")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/discord_settings', data={
@@ -187,7 +187,7 @@ class TestDiscordSettings:
         mock_avatar_val.return_value = (True, "")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/discord_settings', data={
@@ -209,7 +209,7 @@ class TestDiscordSettings:
         mock_avatar_val.return_value = (False, "Invalid avatar URL")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/discord_settings', data={
@@ -231,7 +231,7 @@ class TestDiscordSettings:
         mock_avatar_val.return_value = (True, "https://example.com/avatar.png")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/discord_settings', data={
@@ -273,7 +273,7 @@ class TestDiscordSettings:
         mock_avatar_val.return_value = (True, "https://example.com/new_avatar.png")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/discord_settings', data={
@@ -299,7 +299,7 @@ class TestDiscordSettings:
         mock_avatar_val.return_value = (True, "")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_admin_ext.discord.db.session.commit', side_effect=Exception("Database error")):
@@ -325,7 +325,7 @@ class TestTestDiscordWebhook:
     def test_test_discord_webhook_requires_admin(self, client, regular_user):
         """Test that test_discord_webhook requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -338,7 +338,7 @@ class TestTestDiscordWebhook:
         mock_webhook_val.return_value = (False, "Invalid webhook URL")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -361,7 +361,7 @@ class TestTestDiscordWebhook:
         mock_name_val.return_value = (False, "Bot name too long")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -386,7 +386,7 @@ class TestTestDiscordWebhook:
         mock_avatar_val.return_value = (False, "Invalid avatar URL")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -418,7 +418,7 @@ class TestTestDiscordWebhook:
         mock_handler_class.return_value = mock_handler
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -459,7 +459,7 @@ class TestTestDiscordWebhook:
         mock_handler_class.return_value = mock_handler
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -490,7 +490,7 @@ class TestTestDiscordWebhook:
         mock_handler_class.return_value = mock_handler
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -521,7 +521,7 @@ class TestTestDiscordWebhook:
         mock_handler_class.return_value = mock_handler
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook',
@@ -539,7 +539,7 @@ class TestTestDiscordWebhook:
     def test_test_discord_webhook_missing_json_data(self, client, admin_user):
         """Test test_discord_webhook with missing JSON data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/test_discord_webhook')
@@ -550,7 +550,7 @@ class TestTestDiscordWebhook:
     def test_test_discord_webhook_empty_strings_handled(self, client, admin_user):
         """Test test_discord_webhook handles empty strings properly."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_admin_ext.discord.validate_discord_webhook_url') as mock_webhook_val:

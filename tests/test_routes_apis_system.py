@@ -120,7 +120,7 @@ class TestFileTypeManagement:
     def test_invalid_type_category(self, client, admin_user):
         """Test invalid type category returns 400."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/file_types/invalid')
@@ -131,7 +131,7 @@ class TestFileTypeManagement:
     def test_requires_admin_access(self, client, regular_user):
         """Test that file type management requires admin access."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/file_types/allowed')
@@ -147,7 +147,7 @@ class TestFileTypeManagement:
     def test_get_allowed_file_types(self, client, admin_user, sample_allowed_file_type):
         """Test retrieving allowed file types."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/file_types/allowed')
@@ -161,7 +161,7 @@ class TestFileTypeManagement:
     def test_get_ignored_file_types(self, client, admin_user, sample_ignored_file_type):
         """Test retrieving ignored file types."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/file_types/ignored')
@@ -175,7 +175,7 @@ class TestFileTypeManagement:
     def test_create_allowed_file_type_success(self, client, admin_user):
         """Test successfully creating an allowed file type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/file_types/allowed',
@@ -190,7 +190,7 @@ class TestFileTypeManagement:
     def test_create_file_type_invalid_json(self, client, admin_user):
         """Test creating file type with invalid JSON."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/file_types/allowed',
@@ -204,7 +204,7 @@ class TestFileTypeManagement:
     def test_create_file_type_missing_value(self, client, admin_user):
         """Test creating file type without value field."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/file_types/allowed',
@@ -218,7 +218,7 @@ class TestFileTypeManagement:
     def test_create_file_type_invalid_value_format(self, client, admin_user):
         """Test creating file type with invalid value format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Test various invalid formats
@@ -243,7 +243,7 @@ class TestFileTypeManagement:
     def test_create_file_type_duplicate(self, client, admin_user, sample_allowed_file_type):
         """Test creating duplicate file type returns 409."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/file_types/allowed',
@@ -257,7 +257,7 @@ class TestFileTypeManagement:
     def test_update_file_type_success(self, client, admin_user, sample_allowed_file_type):
         """Test successfully updating a file type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.put('/api/file_types/allowed',
@@ -271,7 +271,7 @@ class TestFileTypeManagement:
     def test_update_file_type_missing_fields(self, client, admin_user):
         """Test updating file type with missing required fields."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Missing 'id' field
@@ -286,7 +286,7 @@ class TestFileTypeManagement:
     def test_update_file_type_invalid_id(self, client, admin_user):
         """Test updating file type with invalid ID format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.put('/api/file_types/allowed',
@@ -300,7 +300,7 @@ class TestFileTypeManagement:
     def test_update_file_type_not_found(self, client, admin_user):
         """Test updating non-existent file type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.put('/api/file_types/allowed',
@@ -314,7 +314,7 @@ class TestFileTypeManagement:
     def test_delete_file_type_success(self, client, admin_user, sample_allowed_file_type):
         """Test successfully deleting a file type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/file_types/allowed',
@@ -328,7 +328,7 @@ class TestFileTypeManagement:
     def test_delete_file_type_invalid_id(self, client, admin_user):
         """Test deleting file type with invalid ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/file_types/allowed',
@@ -342,7 +342,7 @@ class TestFileTypeManagement:
     def test_delete_file_type_not_found(self, client, admin_user):
         """Test deleting non-existent file type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/api/file_types/allowed',
@@ -360,7 +360,7 @@ class TestFileTypeValidation:
     def test_valid_file_extensions(self, client, admin_user):
         """Test various valid file extension formats."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         valid_extensions = ['.exe', 'msi', '.pkg', 'tar.gz', '.dmg', 'deb']
@@ -378,7 +378,7 @@ class TestFileTypeValidation:
     def test_security_validation_prevents_injection(self, client, admin_user):
         """Test that security validation prevents various injection attempts."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         malicious_inputs = [
@@ -413,7 +413,7 @@ class TestPathAvailabilityCheck:
     def test_missing_path_parameter(self, client, regular_user):
         """Test missing path parameter returns 400."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/check_path_availability')
@@ -425,7 +425,7 @@ class TestPathAvailabilityCheck:
     def test_empty_path_parameter(self, client, regular_user):
         """Test empty path parameter returns 400."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/check_path_availability?full_disk_path=')
@@ -439,7 +439,7 @@ class TestPathAvailabilityCheck:
         with app.test_request_context():
             with patch.dict(app.config, {'BASE_FOLDER_WINDOWS': None, 'BASE_FOLDER_POSIX': None, 'DATA_FOLDER_WAREZ': None}):
                 with client.session_transaction() as sess:
-                    sess['_user_id'] = str(regular_user.id)
+                    sess['_user_id'] = regular_user.get_id()
                     sess['_fresh'] = True
                 
                 response = client.get('/api/check_path_availability?full_disk_path=/test/path')
@@ -457,7 +457,7 @@ class TestPathAvailabilityCheck:
                 'BASE_FOLDER_POSIX': None
             }):
                 with client.session_transaction() as sess:
-                    sess['_user_id'] = str(regular_user.id)
+                    sess['_user_id'] = regular_user.get_id()
                     sess['_fresh'] = True
                 
                 malicious_paths = [
@@ -496,7 +496,7 @@ class TestPathAvailabilityCheck:
             mock_safe_path.return_value = (True, None)
             
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(regular_user.id)
+                sess['_user_id'] = regular_user.get_id()
                 sess['_fresh'] = True
             
             response = client.get('/api/check_path_availability?full_disk_path=/allowed/games/test.exe')
@@ -523,7 +523,7 @@ class TestPathAvailabilityCheck:
             mock_safe_path.return_value = (True, None)
             
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(regular_user.id)
+                sess['_user_id'] = regular_user.get_id()
                 sess['_fresh'] = True
             
             response = client.get('/api/check_path_availability?full_disk_path=/allowed/games/nonexistent.exe')
@@ -550,7 +550,7 @@ class TestPathAvailabilityCheck:
             mock_safe_path.return_value = (True, None)
             
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(regular_user.id)
+                sess['_user_id'] = regular_user.get_id()
                 sess['_fresh'] = True
             
             response = client.get('/api/check_path_availability?full_disk_path=/allowed/games/test.exe')
@@ -572,7 +572,7 @@ class TestEmulatorEndpoints:
     def test_get_all_emulators(self, client, regular_user):
         """Test retrieving all emulators."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/emulators')
@@ -586,7 +586,7 @@ class TestEmulatorEndpoints:
     def test_get_platform_specific_emulators(self, client, regular_user):
         """Test retrieving emulators for a specific platform."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Test with a valid platform (assuming PCWIN exists)
@@ -601,7 +601,7 @@ class TestEmulatorEndpoints:
     def test_invalid_platform_parameter(self, client, regular_user):
         """Test invalid platform parameter validation."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Test extremely long platform name
@@ -614,7 +614,7 @@ class TestEmulatorEndpoints:
     def test_nonexistent_platform(self, client, regular_user):
         """Test requesting emulators for non-existent platform."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/emulators/NONEXISTENT_PLATFORM')
@@ -628,7 +628,7 @@ class TestEmulatorEndpoints:
         mock_emulator.__iter__.side_effect = Exception("Database error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/emulators')
@@ -782,7 +782,7 @@ class TestSystemApiIntegration:
     def test_file_type_lifecycle(self, client, admin_user):
         """Test complete file type lifecycle: create, read, update, delete."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create
@@ -817,7 +817,7 @@ class TestSystemApiIntegration:
     def test_error_response_consistency(self, client, admin_user):
         """Test that error responses follow consistent format across endpoints."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Test various error scenarios

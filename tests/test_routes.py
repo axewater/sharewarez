@@ -165,7 +165,7 @@ class TestMainBlueprint:
         mock_current_user.name = test_user.name
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
         
         response = client.get('/browse_games')
         assert response.status_code == 200
@@ -187,7 +187,7 @@ class TestMainBlueprint:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
         
         # Test with library filter
         response = client.get(f'/browse_games?library_uuid={test_library.uuid}')
@@ -212,7 +212,7 @@ class TestMainBlueprint:
         mock_current_user.name = test_user.name
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
         
         response = client.get('/browse_games?page=1&per_page=5')
         assert response.status_code == 200
@@ -232,7 +232,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'user'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
         
         response = client.get('/scan_manual_folder')
         assert response.status_code == 302  # Redirect to login
@@ -251,7 +251,7 @@ class TestMainBlueprint:
         mock_get_games.return_value = [{'name': 'Test Game', 'full_path': '/test/path'}]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/scan_manual_folder', data={
             'folder_path': '/test/folder',
@@ -270,7 +270,7 @@ class TestMainBlueprint:
         mock_exists.return_value = False
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/scan_manual_folder', data={
             'folder_path': '/invalid/folder',
@@ -288,7 +288,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.get('/scan_management')
         assert response.status_code == 200
@@ -304,7 +304,7 @@ class TestMainBlueprint:
         mock_handle_auto_scan.return_value = Response('', status=302, headers={'Location': '/scan_management'})
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/scan_management', data={
             'submit': 'AutoScan',
@@ -326,7 +326,7 @@ class TestMainBlueprint:
         mock_handle_manual_scan.return_value = Response('', status=302, headers={'Location': '/scan_management'})
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/scan_management', data={
             'submit': 'ManualScan',
@@ -348,7 +348,7 @@ class TestMainBlueprint:
         mock_handle_delete.return_value = Response('', status=302, headers={'Location': '/scan_management'})
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/scan_management', data={
             'submit': 'DeleteAllUnmatched',
@@ -367,7 +367,7 @@ class TestMainBlueprint:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/cancel_scan_job/{test_scan_job.id}')
         assert response.status_code == 302  # Redirect
@@ -391,7 +391,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/cancel_scan_job/{test_scan_job.id}')
         assert response.status_code == 302  # Redirect
@@ -410,7 +410,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/restart_scan_job/{test_scan_job.id}')
         assert response.status_code == 302  # Redirect
@@ -431,7 +431,7 @@ class TestMainBlueprint:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/restart_scan_job/{test_scan_job.id}')
         assert response.status_code == 302  # Redirect
@@ -446,7 +446,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = False
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.get(f'/edit_game_images/{test_game.uuid}')
         assert response.status_code == 200
@@ -461,7 +461,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = True
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.get(f'/edit_game_images/{test_game.uuid}')
         assert response.status_code == 200
@@ -493,7 +493,7 @@ class TestMainBlueprint:
         )
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/upload_image/{test_game.uuid}', 
                               data={'file': test_file, 'image_type': 'cover'},
@@ -520,7 +520,7 @@ class TestMainBlueprint:
         )
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/upload_image/{test_game.uuid}', 
                               data={'file': test_file},
@@ -537,7 +537,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = False
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/upload_image/{test_game.uuid}')
         assert response.status_code == 400
@@ -558,7 +558,7 @@ class TestMainBlueprint:
         )
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/upload_image/{test_game.uuid}', 
                               data={'file': test_file},
@@ -578,7 +578,7 @@ class TestMainBlueprint:
         mock_exists.return_value = True
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_image', 
                               json={'image_id': test_image.id, 'is_cover': True})
@@ -598,7 +598,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = True
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_image', 
                               json={'image_id': test_image.id})
@@ -614,7 +614,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = False
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_image', json={})
         assert response.status_code == 400
@@ -628,7 +628,7 @@ class TestMainBlueprint:
         job_id = test_scan_job.id
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/delete_scan_job/{job_id}')
         assert response.status_code == 302  # Redirect
@@ -644,7 +644,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/clear_all_scan_jobs')
         assert response.status_code == 302  # Redirect
@@ -661,7 +661,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_all_unmatched_folders')
         assert response.status_code == 302  # Redirect
@@ -680,7 +680,7 @@ class TestMainBlueprint:
         original_status = test_unmatched_folder.status
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/update_unmatched_folder_status', 
                               data={'folder_id': test_unmatched_folder.id})
@@ -699,7 +699,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/update_unmatched_folder_status', 
                               data={'folder_id': test_unmatched_folder.id},
@@ -719,7 +719,7 @@ class TestMainBlueprint:
         folder_id = test_unmatched_folder.id
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/clear_unmatched_entry/{folder_id}')
         assert response.status_code == 302  # Redirect
@@ -736,7 +736,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/clear_unmatched_entry/{test_unmatched_folder.id}',
                               headers={'X-Requested-With': 'XMLHttpRequest'})
@@ -758,7 +758,7 @@ class TestMainBlueprint:
         mock_get_name.return_value = 'Test Game'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/refresh_game_images/{test_game.uuid}')
         assert response.status_code == 302  # Redirect
@@ -774,7 +774,7 @@ class TestMainBlueprint:
         mock_get_name.return_value = 'Test Game'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/refresh_game_images/{test_game.uuid}',
                               headers={'X-Requested-With': 'XMLHttpRequest'})
@@ -795,7 +795,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = False
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/delete_game/{test_game.uuid}')
         assert response.status_code == 200
@@ -815,7 +815,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = True
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/delete_game/{test_game.uuid}')
         assert response.status_code == 403
@@ -836,7 +836,7 @@ class TestMainBlueprint:
         mock_exists.side_effect = [True, False]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         with patch('sharewarez.routes.os.path.isfile', return_value=True):
             response = client.post('/delete_folder', 
@@ -855,7 +855,7 @@ class TestMainBlueprint:
         mock_exists.side_effect = [True, False]  # Exists before, not after deletion
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         with patch('sharewarez.routes.os.path.isfile', return_value=False):
             response = client.post('/delete_folder', 
@@ -870,7 +870,7 @@ class TestMainBlueprint:
         mock_current_user.role = 'admin'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_folder', json={})
         assert response.status_code == 400
@@ -893,7 +893,7 @@ class TestMainBlueprint:
         mock_exists.side_effect = [True, False]  # First check: exists, after deletion: doesn't exist
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_full_game', 
                               json={'game_uuid': test_game.uuid})
@@ -914,7 +914,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = True
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_full_game', 
                               json={'game_uuid': test_game.uuid})
@@ -933,7 +933,7 @@ class TestMainBlueprint:
         mock_is_scan_running.return_value = False
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post('/delete_full_game', json={})
         assert response.status_code == 400
@@ -953,7 +953,7 @@ class TestMainBlueprint:
         mock_current_user.name = admin_user.name
 
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
 
         with patch('sharewarez.routes._DELETION_PROGRESS_DIR', str(tmp_path)):
             response = client.post(f'/delete_full_library/{test_library.uuid}')
@@ -979,7 +979,7 @@ class TestMainBlueprint:
         fake_uuid = str(uuid4())
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
         
         response = client.post(f'/delete_full_library/{fake_uuid}')
         assert response.status_code == 404  # Not found
@@ -1034,7 +1034,7 @@ class TestErrorHandling:
                 )
                 
                 with client.session_transaction() as sess:
-                    sess['_user_id'] = str(admin_user.id)
+                    sess['_user_id'] = admin_user.get_id()
                 
                 response = client.post(f'/upload_image/{test_game.uuid}', 
                                       data={'file': test_file},
@@ -1049,7 +1049,7 @@ class TestErrorHandling:
         
         with patch('sharewarez.routes.is_scan_job_running', return_value=False):
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(admin_user.id)
+                sess['_user_id'] = admin_user.get_id()
             
             response = client.post('/delete_image', 
                                   json={'image_id': 99999})
@@ -1065,7 +1065,7 @@ class TestErrorHandling:
             with patch('sharewarez.routes.os.path.isfile', return_value=True):
                 with patch('sharewarez.routes.os.remove', side_effect=PermissionError("Permission denied")):
                     with client.session_transaction() as sess:
-                        sess['_user_id'] = str(admin_user.id)
+                        sess['_user_id'] = admin_user.get_id()
                     
                     response = client.post('/delete_folder', 
                                           json={'folder_path': '/test/file.txt'})
@@ -1082,7 +1082,7 @@ class TestErrorHandling:
         with patch('sharewarez.routes.is_scan_job_running', return_value=False):
             with patch('sharewarez.routes.os.path.isdir', return_value=False):
                 with client.session_transaction() as sess:
-                    sess['_user_id'] = str(admin_user.id)
+                    sess['_user_id'] = admin_user.get_id()
 
                 response = client.post('/delete_full_game',
                                       json={'game_uuid': game_uuid})
@@ -1102,7 +1102,7 @@ class TestErrorHandling:
         
         with patch.object(db.session, 'commit', side_effect=Exception("DB Error")):
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(admin_user.id)
+                sess['_user_id'] = admin_user.get_id()
             
             response = client.post('/delete_all_unmatched_folders')
             assert response.status_code == 302  # Should redirect despite error

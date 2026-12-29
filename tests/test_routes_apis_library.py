@@ -138,7 +138,7 @@ class TestGetLibraries:
     def test_get_libraries_empty_database(self, client, regular_user, db_session):
         """Test get_libraries with no libraries in database."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_libraries')
@@ -151,7 +151,7 @@ class TestGetLibraries:
     def test_get_libraries_single_library(self, client, regular_user, sample_library):
         """Test get_libraries with a single library."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_libraries')
@@ -169,7 +169,7 @@ class TestGetLibraries:
     def test_get_libraries_multiple_libraries(self, client, regular_user, multiple_libraries):
         """Test get_libraries with multiple libraries."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_libraries')
@@ -193,7 +193,7 @@ class TestGetLibraries:
     def test_get_libraries_default_image_url(self, client, regular_user, multiple_libraries):
         """Test get_libraries returns default image for library without image_url."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_libraries')
@@ -208,7 +208,7 @@ class TestGetLibraries:
     def test_get_libraries_json_response_format(self, client, regular_user, sample_library):
         """Test that get_libraries returns proper JSON format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_libraries')
@@ -236,7 +236,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_requires_admin(self, client, regular_user):
         """Test that reorder_libraries requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/reorder_libraries',
@@ -247,7 +247,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_successful_reorder(self, client, admin_user, multiple_libraries):
         """Test successful library reordering."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create new order (reverse the current order)
@@ -269,7 +269,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_partial_order(self, client, admin_user, multiple_libraries):
         """Test reordering with only some libraries in the order."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Only include first two libraries in new order
@@ -291,7 +291,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_nonexistent_library(self, client, admin_user, multiple_libraries):
         """Test reordering with non-existent library UUID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Include a non-existent UUID in the order
@@ -314,7 +314,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_empty_order(self, client, admin_user):
         """Test reordering with empty order list."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/reorder_libraries',
@@ -327,7 +327,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_missing_order_key(self, client, admin_user):
         """Test reordering without 'order' key in JSON."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/reorder_libraries',
@@ -340,7 +340,7 @@ class TestReorderLibraries:
     def test_reorder_libraries_invalid_json(self, client, admin_user):
         """Test reordering with invalid JSON."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/reorder_libraries',
@@ -354,7 +354,7 @@ class TestReorderLibraries:
         mock_commit.side_effect = Exception("Database error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         order = [lib.uuid for lib in multiple_libraries]
@@ -380,7 +380,7 @@ class TestGetLibrary:
     def test_get_library_successful(self, client, regular_user, sample_library):
         """Test successful library retrieval."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/library/{sample_library.uuid}')
@@ -394,7 +394,7 @@ class TestGetLibrary:
     def test_get_library_admin_access(self, client, admin_user, sample_library):
         """Test that admin can access library details."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/library/{sample_library.uuid}')
@@ -409,7 +409,7 @@ class TestGetLibrary:
         fake_uuid = str(uuid4())
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/library/{fake_uuid}')
@@ -421,7 +421,7 @@ class TestGetLibrary:
     def test_get_library_invalid_uuid_format(self, client, regular_user):
         """Test library retrieval with invalid UUID format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/library/invalid-uuid')
@@ -433,7 +433,7 @@ class TestGetLibrary:
     def test_get_library_json_response_format(self, client, regular_user, sample_library):
         """Test that get_library returns proper JSON format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/library/{sample_library.uuid}')
@@ -467,7 +467,7 @@ class TestGetLibrary:
         # Test each library with fresh authentication for each request
         for library in libraries_created:
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(regular_user.id)
+                sess['_user_id'] = regular_user.get_id()
                 sess['_fresh'] = True
             
             response = client.get(f'/api/library/{library.uuid}')
@@ -492,7 +492,7 @@ class TestLibraryApiBlueprint:
     def test_library_routes_http_methods(self, client, regular_user):
         """Test correct HTTP methods are supported."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # GET should work for get_libraries (with auth)
@@ -515,7 +515,7 @@ class TestLibraryApiIntegration:
         """Test complete workflow: get libraries then reorder them."""
         # Login as admin to get libraries
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # First, get all libraries
@@ -551,7 +551,7 @@ class TestLibraryApiIntegration:
         responses = []
         for i in range(3):
             with client.session_transaction() as sess:
-                sess['_user_id'] = str(regular_user.id)
+                sess['_user_id'] = regular_user.get_id()
                 sess['_fresh'] = True
             
             response = client.get(f'/api/library/{library.uuid}')
@@ -569,7 +569,7 @@ class TestLibraryApiIntegration:
         """Test that library operations work in isolation."""
         # Test that each operation works independently
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Get all libraries
@@ -591,7 +591,7 @@ class TestLibraryApiIntegration:
     def test_error_handling_consistency(self, client, regular_user):
         """Test that error responses follow consistent format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Test various error scenarios

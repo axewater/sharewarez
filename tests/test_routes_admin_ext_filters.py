@@ -52,7 +52,7 @@ class TestEditFiltersRoute:
     def test_edit_filters_requires_admin(self, client, regular_user):
         """Test that edit_filters requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/edit_filters')
@@ -62,7 +62,7 @@ class TestEditFiltersRoute:
     def test_edit_filters_get_admin_access(self, client, admin_user):
         """Test that admin can access edit_filters page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/edit_filters')
@@ -78,7 +78,7 @@ class TestEditFiltersRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/edit_filters')
@@ -90,7 +90,7 @@ class TestEditFiltersRoute:
     def test_edit_filters_empty_groups(self, client, admin_user):
         """Test edit_filters with no existing groups."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/edit_filters')
@@ -101,7 +101,7 @@ class TestEditFiltersRoute:
         unique_suffix = str(int(time.time() * 1000))[-6:]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/edit_filters', data={
@@ -123,7 +123,7 @@ class TestEditFiltersRoute:
         unique_suffix = str(int(time.time() * 1000))[-6:]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/edit_filters', data={
@@ -142,7 +142,7 @@ class TestEditFiltersRoute:
     def test_edit_filters_post_invalid_data(self, client, admin_user):
         """Test POST with invalid data (missing filter_pattern)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/edit_filters', data={
@@ -159,7 +159,7 @@ class TestEditFiltersRoute:
         unique_suffix = str(int(time.time() * 1000))[-6:]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/edit_filters', data={
@@ -182,7 +182,7 @@ class TestEditFiltersRoute:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/edit_filters')
@@ -213,7 +213,7 @@ class TestDeleteFilterRoute:
     def test_delete_filter_requires_admin(self, client, regular_user):
         """Test that delete_filter requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/delete_filter/1')
@@ -229,7 +229,7 @@ class TestDeleteFilterRoute:
         group_id = test_group.id
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/delete_filter/{group_id}')
@@ -243,7 +243,7 @@ class TestDeleteFilterRoute:
     def test_delete_filter_not_found(self, client, admin_user):
         """Test deletion of non-existent filter returns 404."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Use a very high ID that shouldn't exist
@@ -259,7 +259,7 @@ class TestDeleteFilterRoute:
         group_id = test_group.id
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/delete_filter/{group_id}', follow_redirects=True)
@@ -279,7 +279,7 @@ class TestDeleteFilterRoute:
         assert existing_group is not None
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         client.get(f'/delete_filter/{group_id}')
@@ -296,7 +296,7 @@ class TestFiltersIntegration:
         unique_suffix = str(int(time.time() * 1000))[-6:]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Add first filter
@@ -326,7 +326,7 @@ class TestFiltersIntegration:
         unique_suffix = str(int(time.time() * 1000))[-6:]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Add filter

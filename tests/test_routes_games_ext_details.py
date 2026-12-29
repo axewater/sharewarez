@@ -183,7 +183,7 @@ class TestGameDetailsRouteAuthentication:
     def test_game_details_with_authenticated_user(self, client, test_user, test_game):
         """Test game details route with authenticated user."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -199,7 +199,7 @@ class TestGameDetailsRouteValidation:
     def test_game_details_invalid_uuid_format(self, client, test_user):
         """Test game details with invalid UUID format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -217,7 +217,7 @@ class TestGameDetailsRouteValidation:
         """Test game details with valid UUID but non-existent game."""
         nonexistent_uuid = str(uuid4())
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -235,7 +235,7 @@ class TestGameDetailsRouteValidation:
         """Test that UUID logging is properly truncated for security."""
         long_invalid_string = 'a' * 50  # Long invalid UUID
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -256,7 +256,7 @@ class TestGameDetailsRouteResponse:
     def test_game_details_successful_response(self, client, test_user, test_game, test_game_update, test_game_extra, test_game_image, test_game_url):
         """Test successful game details response."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -275,7 +275,7 @@ class TestGameDetailsRouteResponse:
     def test_game_details_full_disk_path_not_exposed(self, client, test_user, test_game):
         """Test that full_disk_path is not exposed in the response."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.render_template') as mock_render:
@@ -294,7 +294,7 @@ class TestGameDetailsRouteResponse:
     def test_game_details_nfo_content_sanitized(self, client, test_user, test_game):
         """Test that NFO content is sanitized before being sent to template."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.render_template') as mock_render:
@@ -317,7 +317,7 @@ class TestGameDetailsRouteResponse:
     def test_game_details_no_duplicate_updates_array(self, client, test_user, test_game, test_game_update):
         """Test that updates array is not duplicated in response."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.render_template') as mock_render:
@@ -347,7 +347,7 @@ class TestGameDetailsRouteLogging:
     def test_game_details_logs_access_request(self, client, test_user, test_game):
         """Test that game access requests are logged."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -363,7 +363,7 @@ class TestGameDetailsRouteLogging:
     def test_game_details_logs_successful_access(self, client, test_user, test_game, test_game_update, test_game_extra):
         """Test that successful game access is logged with details."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -379,7 +379,7 @@ class TestGameDetailsRouteLogging:
     def test_game_details_logs_system_events_to_database(self, client, test_user, test_game, db_session):
         """Test that system events are actually logged to the database."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         # Clear any existing events
@@ -445,7 +445,7 @@ class TestGameDetailsTemplateSecurity:
     def test_game_details_includes_csrf_form(self, client, test_user, test_game):
         """Test that CSRF form is included in template context."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.render_template') as mock_render:
@@ -462,7 +462,7 @@ class TestGameDetailsTemplateSecurity:
     def test_game_details_template_context(self, client, test_user, test_game):
         """Test that all required template context is provided."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.render_template') as mock_render:
@@ -495,7 +495,7 @@ class TestGameDetailsErrorHandling:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.render_template') as mock_render:
@@ -520,7 +520,7 @@ class TestGameDetailsErrorHandling:
         db.session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -539,7 +539,7 @@ class TestGameDetailsErrorHandling:
         """Test that 404 returns proper JSON error response."""
         nonexistent_uuid = str(uuid4())
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_games_ext.details.log_system_event') as mock_log:
@@ -557,7 +557,7 @@ class TestGameDetailsPerformance:
     def test_game_details_efficient_queries(self, client, test_user, test_game, test_game_update, test_game_extra):
         """Test that game details uses efficient database queries."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         # Simply test that the route works without errors

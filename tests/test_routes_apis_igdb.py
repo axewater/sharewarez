@@ -173,7 +173,7 @@ class TestGetCompanyRole:
     def test_get_company_role_missing_parameters(self, client, admin_user):
         """Test get_company_role with missing parameters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Missing both parameters
@@ -193,7 +193,7 @@ class TestGetCompanyRole:
     def test_get_company_role_invalid_parameters(self, client, admin_user):
         """Test get_company_role with invalid parameters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Non-numeric game_igdb_id
@@ -212,7 +212,7 @@ class TestGetCompanyRole:
         mock_api_request.return_value = mock_involved_companies_response
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -244,7 +244,7 @@ class TestGetCompanyRole:
         mock_api_request.return_value = mock_response
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -268,7 +268,7 @@ class TestGetCompanyRole:
         mock_api_request.return_value = mock_response
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -284,7 +284,7 @@ class TestGetCompanyRole:
         mock_api_request.return_value = {'error': 'API Error'}
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -299,7 +299,7 @@ class TestGetCompanyRole:
         mock_api_request.return_value = []
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -322,7 +322,7 @@ class TestGetCompanyRole:
         mock_api_request.return_value = mock_response
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -337,7 +337,7 @@ class TestGetCompanyRole:
         mock_api_request.side_effect = Exception("Connection error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_company_role?game_igdb_id=12345&company_id=789')
@@ -359,7 +359,7 @@ class TestGetCoverThumbnail:
     def test_get_cover_thumbnail_missing_parameter(self, client, admin_user):
         """Test get_cover_thumbnail with missing igdb_id."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_cover_thumbnail')
@@ -371,7 +371,7 @@ class TestGetCoverThumbnail:
     def test_get_cover_thumbnail_invalid_parameter(self, client, admin_user):
         """Test get_cover_thumbnail with non-numeric igdb_id."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_cover_thumbnail?igdb_id=abc')
@@ -386,7 +386,7 @@ class TestGetCoverThumbnail:
         mock_get_cover.return_value = mock_cover_response
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_cover_thumbnail?igdb_id=12345')
@@ -403,7 +403,7 @@ class TestGetCoverThumbnail:
         mock_get_cover.return_value = None
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_cover_thumbnail?igdb_id=12345')
@@ -425,7 +425,7 @@ class TestSearchIgdbById:
     def test_search_igdb_by_id_missing_parameter(self, client, admin_user):
         """Test search_igdb_by_id with missing igdb_id."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_id')
@@ -440,7 +440,7 @@ class TestSearchIgdbById:
         mock_api_request.return_value = [mock_game_data]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_id?igdb_id=12345')
@@ -467,7 +467,7 @@ class TestSearchIgdbById:
         mock_api_request.return_value = {'error': 'API connection failed'}
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_id?igdb_id=12345')
@@ -482,7 +482,7 @@ class TestSearchIgdbById:
         mock_api_request.return_value = []
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_id?igdb_id=99999')
@@ -504,7 +504,7 @@ class TestSearchIgdbByName:
     def test_search_igdb_by_name_missing_parameter(self, client, admin_user):
         """Test search_igdb_by_name with missing name parameter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_name')
@@ -519,7 +519,7 @@ class TestSearchIgdbByName:
         mock_api_request.return_value = [mock_game_data]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_name?name=Test Game')
@@ -543,7 +543,7 @@ class TestSearchIgdbByName:
         mock_api_request.return_value = [mock_game_data]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_name?name=Test Game&platform_id=6')
@@ -565,7 +565,7 @@ class TestSearchIgdbByName:
         mock_api_request.return_value = [mock_game_data]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_name?name=Test Game&platform_id=abc')
@@ -584,7 +584,7 @@ class TestSearchIgdbByName:
         mock_api_request.return_value = {'error': 'Search failed'}
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search_igdb_by_name?name=Test Game')
@@ -606,7 +606,7 @@ class TestCheckIgdbId:
     def test_check_igdb_id_missing_parameter(self, client, admin_user):
         """Test check_igdb_id with missing igdb_id."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/check_igdb_id')
@@ -619,7 +619,7 @@ class TestCheckIgdbId:
     def test_check_igdb_id_invalid_parameter(self, client, admin_user):
         """Test check_igdb_id with non-numeric igdb_id."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/check_igdb_id?igdb_id=abc')
@@ -635,7 +635,7 @@ class TestCheckIgdbId:
         mock_check_existing.return_value = None  # Game doesn't exist
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/check_igdb_id?igdb_id=12345')
@@ -666,7 +666,7 @@ class TestCheckIgdbId:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin.id)
+            sess['_user_id'] = admin.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/check_igdb_id?igdb_id=888888')
@@ -715,7 +715,7 @@ class TestIgdbApiIntegration:
         mock_api_request.return_value = [mock_game_data]
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # First search by name
@@ -735,7 +735,7 @@ class TestIgdbApiIntegration:
     def test_igdb_error_handling_consistency(self, client, admin_user):
         """Test that error responses follow consistent format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Test various error scenarios
@@ -759,7 +759,7 @@ class TestIgdbApiIntegration:
         mock_get_cover.return_value = mock_cover_response
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Search for game

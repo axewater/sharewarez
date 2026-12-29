@@ -101,7 +101,7 @@ class TestWhitelistRoutes:
     def test_whitelist_route_requires_admin_role(self, client, regular_user):
         """Test that whitelist route requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/whitelist')
@@ -112,7 +112,7 @@ class TestWhitelistRoutes:
                                           whitelist_entries, registered_user_for_whitelist):
         """Test GET /admin/whitelist displays whitelist entries with registration status."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/whitelist')
@@ -128,7 +128,7 @@ class TestWhitelistRoutes:
     def test_whitelist_post_adds_new_email(self, mock_log, client, db_session, admin_user):
         """Test POST /admin/whitelist adds new email to whitelist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Add new email to whitelist (use unique email to avoid conflicts)
@@ -157,7 +157,7 @@ class TestWhitelistRoutes:
     def test_whitelist_post_normalizes_email(self, mock_log, client, db_session, admin_user):
         """Test POST /admin/whitelist normalizes email (strips whitespace, lowercases)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Add email with whitespace and mixed case (use unique email)
@@ -194,7 +194,7 @@ class TestWhitelistRoutes:
     def test_whitelist_post_rejects_long_email(self, mock_log, client, db_session, admin_user):
         """Test POST /admin/whitelist rejects email longer than 120 characters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Try to add very long email
@@ -221,7 +221,7 @@ class TestWhitelistRoutes:
     def test_whitelist_post_rejects_invalid_email_format(self, mock_log, client, db_session, admin_user):
         """Test POST /admin/whitelist rejects invalid email formats."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         invalid_emails = [
@@ -254,7 +254,7 @@ class TestWhitelistRoutes:
     def test_whitelist_post_handles_duplicate_email(self, mock_log, client, db_session, admin_user, whitelist_entries):
         """Test POST /admin/whitelist handles duplicate email gracefully."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Try to add existing email
@@ -279,7 +279,7 @@ class TestWhitelistRoutes:
     def test_whitelist_post_handles_database_error(self, mock_log, client, db_session, admin_user):
         """Test POST /admin/whitelist handles database errors gracefully."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock database error
@@ -314,7 +314,7 @@ class TestDeleteWhitelistRoute:
     def test_delete_whitelist_requires_admin_role(self, client, regular_user, whitelist_entries):
         """Test that delete whitelist route requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete(f'/admin/whitelist/{whitelist_entries[0].id}')
@@ -323,7 +323,7 @@ class TestDeleteWhitelistRoute:
     def test_delete_whitelist_rejects_invalid_id(self, client, admin_user):
         """Test DELETE /admin/whitelist/<id> rejects invalid IDs."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Test negative ID - Flask <int:> converter rejects this with 404
@@ -340,7 +340,7 @@ class TestDeleteWhitelistRoute:
     def test_delete_whitelist_returns_404_for_nonexistent_id(self, client, admin_user):
         """Test DELETE /admin/whitelist/<id> returns 404 for nonexistent ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/admin/whitelist/99999')
@@ -350,7 +350,7 @@ class TestDeleteWhitelistRoute:
     def test_delete_whitelist_successful(self, mock_log, client, db_session, admin_user, whitelist_entries):
         """Test DELETE /admin/whitelist/<id> successfully deletes entry."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         entry_to_delete = whitelist_entries[0]
@@ -379,7 +379,7 @@ class TestDeleteWhitelistRoute:
     def test_delete_whitelist_handles_database_error(self, mock_log, client, db_session, admin_user, whitelist_entries):
         """Test DELETE /admin/whitelist/<id> handles database errors gracefully."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         entry_id = whitelist_entries[0].id
@@ -409,7 +409,7 @@ class TestWhitelistRegistrationStatus:
                                                whitelist_entries, registered_user_for_whitelist):
         """Test that whitelist view correctly shows registration status for entries."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/whitelist')
@@ -452,7 +452,7 @@ class TestWhitelistRegistrationStatus:
         db_session.flush()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Mock the database session to count queries
@@ -474,7 +474,7 @@ class TestWhitelistSecurityValidation:
     def test_whitelist_sanitizes_input(self, mock_log, client, db_session, admin_user):
         """Test that whitelist input is properly sanitized."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Test email with script tags (basic XSS attempt)
@@ -500,7 +500,7 @@ class TestWhitelistSecurityValidation:
     def test_whitelist_handles_sql_injection_attempts(self, mock_log, client, db_session, admin_user):
         """Test that whitelist handles SQL injection attempts."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # SQL injection attempt

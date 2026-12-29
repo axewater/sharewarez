@@ -161,7 +161,7 @@ class TestGameSearchAPI:
     def test_search_success_with_results(self, client, regular_user, sample_games):
         """Test successful search with results."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search?query=Action')
@@ -178,7 +178,7 @@ class TestGameSearchAPI:
     def test_search_success_multiple_results(self, client, regular_user, sample_games):
         """Test search returning multiple results."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search?query=Test')
@@ -197,7 +197,7 @@ class TestGameSearchAPI:
     def test_search_no_results(self, client, regular_user, sample_games):
         """Test search with no matching results."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search?query=NonexistentGame')
@@ -210,7 +210,7 @@ class TestGameSearchAPI:
     def test_search_empty_query(self, client, regular_user):
         """Test search with empty query."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search?query=')
@@ -223,7 +223,7 @@ class TestGameSearchAPI:
     def test_search_no_query_parameter(self, client, regular_user):
         """Test search without query parameter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search')
@@ -236,7 +236,7 @@ class TestGameSearchAPI:
     def test_search_query_too_long(self, client, regular_user):
         """Test search with query that exceeds length limit."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         long_query = 'a' * 101  # Exceeds 100 character limit
@@ -250,7 +250,7 @@ class TestGameSearchAPI:
     def test_search_case_insensitive(self, client, regular_user, sample_games):
         """Test that search is case insensitive."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search?query=action')
@@ -272,7 +272,7 @@ class TestGameScreenshotsAPI:
     def test_screenshots_success_with_images(self, client, regular_user, sample_games, sample_images):
         """Test successful retrieval of game screenshots."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/game_screenshots/{sample_games[0].uuid}')
@@ -291,7 +291,7 @@ class TestGameScreenshotsAPI:
     def test_screenshots_no_screenshots(self, client, regular_user, sample_games, sample_images):
         """Test screenshots endpoint for game with no screenshots."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Use game[2] which has no images
@@ -305,7 +305,7 @@ class TestGameScreenshotsAPI:
     def test_screenshots_nonexistent_game(self, client, regular_user):
         """Test screenshots endpoint for nonexistent game."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         fake_uuid = str(uuid4())
@@ -328,7 +328,7 @@ class TestMoveGameToLibraryAPI:
     def test_move_game_success(self, client, regular_user, sample_games, target_library):
         """Test successful game move operation."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         game_uuid = str(sample_games[0].uuid)
@@ -348,7 +348,7 @@ class TestMoveGameToLibraryAPI:
     def test_move_game_missing_parameters(self, client, regular_user):
         """Test move game with missing parameters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Missing target_library_uuid
@@ -365,7 +365,7 @@ class TestMoveGameToLibraryAPI:
     def test_move_game_invalid_json(self, client, regular_user):
         """Test move game with invalid JSON."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/move_game_to_library', 
@@ -380,7 +380,7 @@ class TestMoveGameToLibraryAPI:
     def test_move_game_nonexistent_game(self, client, regular_user, target_library):
         """Test move operation with nonexistent game."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         fake_game_uuid = str(uuid4())
@@ -400,7 +400,7 @@ class TestMoveGameToLibraryAPI:
     def test_move_game_nonexistent_library(self, client, regular_user, sample_games):
         """Test move operation with nonexistent target library."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         game_uuid = str(sample_games[0].uuid)
@@ -421,7 +421,7 @@ class TestMoveGameToLibraryAPI:
     def test_move_game_logging(self, mock_log, client, regular_user, sample_games, target_library):
         """Test that move operation is properly logged."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         game_uuid = str(sample_games[0].uuid)
@@ -457,7 +457,7 @@ class TestGetNextCustomIGDBIdAPI:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_next_custom_igdb_id')
@@ -470,7 +470,7 @@ class TestGetNextCustomIGDBIdAPI:
     def test_next_igdb_id_with_existing_custom_ids(self, client, regular_user, sample_games):
         """Test next IGDB ID when custom IDs already exist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_next_custom_igdb_id')
@@ -487,7 +487,7 @@ class TestGetNextCustomIGDBIdAPI:
         mock_execute.side_effect = Exception("Database error")
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_next_custom_igdb_id')
@@ -503,7 +503,7 @@ class TestGameAPIResponseFormats:
     def test_search_response_structure(self, client, regular_user, sample_games):
         """Test that search responses have correct structure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/search?query=Test')
@@ -525,7 +525,7 @@ class TestGameAPIResponseFormats:
     def test_screenshots_response_structure(self, client, regular_user, sample_games, sample_images):
         """Test that screenshots responses have correct structure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/game_screenshots/{sample_games[0].uuid}')
@@ -541,7 +541,7 @@ class TestGameAPIResponseFormats:
     def test_move_game_success_response_structure(self, client, regular_user, sample_games, target_library):
         """Test that move game success responses have correct structure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/move_game_to_library', json={
@@ -563,7 +563,7 @@ class TestGameAPIResponseFormats:
     def test_move_game_error_response_structure(self, client, regular_user):
         """Test that move game error responses have correct structure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/move_game_to_library', json={
@@ -584,7 +584,7 @@ class TestGameAPIResponseFormats:
     def test_next_igdb_id_response_structure(self, client, regular_user):
         """Test that next IGDB ID responses have correct structure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/get_next_custom_igdb_id')

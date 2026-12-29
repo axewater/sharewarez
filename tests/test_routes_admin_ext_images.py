@@ -103,7 +103,7 @@ class TestImageQueueRoute:
     def test_image_queue_requires_admin(self, client, regular_user):
         """Test that image_queue route requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/image_queue')
@@ -112,7 +112,7 @@ class TestImageQueueRoute:
     def test_image_queue_renders_template_for_admin(self, client, admin_user):
         """Test that image_queue route renders template for admin user."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/image_queue')
@@ -132,7 +132,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_requires_admin(self, client, regular_user):
         """Test that image_queue_list API requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/api/image_queue_list')
@@ -141,7 +141,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_empty_database(self, client, admin_user, db_session):
         """Test image queue list with empty database."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/api/image_queue_list')
@@ -154,7 +154,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_with_images(self, client, admin_user, db_session, sample_library, sample_game):
         """Test image queue list with sample images."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create sample images
@@ -193,7 +193,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_status_filter_pending(self, client, admin_user, db_session, sample_library, sample_game):
         """Test image queue list with status filter for pending."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create pending and downloaded images
@@ -226,7 +226,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_status_filter_downloaded(self, client, admin_user, db_session, sample_library, sample_game):
         """Test image queue list with status filter for downloaded."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create pending and downloaded images
@@ -259,7 +259,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_type_filter(self, client, admin_user, db_session, sample_library, sample_game):
         """Test image queue list with image type filter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create cover and screenshot images
@@ -292,7 +292,7 @@ class TestImageQueueListAPI:
     def test_image_queue_list_pagination(self, client, admin_user, db_session, sample_library, sample_game):
         """Test image queue list pagination."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create multiple images
@@ -342,7 +342,7 @@ class TestDownloadImagesAPI:
     def test_download_images_requires_admin(self, client, regular_user):
         """Test that download_images API requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/api/download_images')
@@ -351,7 +351,7 @@ class TestDownloadImagesAPI:
     def test_download_specific_images_success(self, client, admin_user, db_session, sample_library, sample_game):
         """Test downloading specific images successfully."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create pending image
@@ -389,7 +389,7 @@ class TestDownloadImagesAPI:
     def test_download_specific_images_not_found(self, client, admin_user, db_session):
         """Test downloading non-existent image IDs."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/api/download_images', 
@@ -403,7 +403,7 @@ class TestDownloadImagesAPI:
     def test_download_specific_images_already_downloaded(self, client, admin_user, db_session, sample_library, sample_game):
         """Test downloading already downloaded images."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create already downloaded image
@@ -430,7 +430,7 @@ class TestDownloadImagesAPI:
     def test_batch_download_success(self, mock_batch_download, client, admin_user):
         """Test batch downloading images."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         mock_batch_download.return_value = 5
@@ -448,7 +448,7 @@ class TestDownloadImagesAPI:
     def test_download_images_no_parameters(self, client, admin_user):
         """Test download_images with no valid parameters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/api/download_images', json={})
@@ -461,7 +461,7 @@ class TestDownloadImagesAPI:
     def test_download_images_handles_exception(self, client, admin_user, db_session, sample_library, sample_game):
         """Test download_images handles exceptions gracefully."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create pending image
@@ -499,7 +499,7 @@ class TestDeleteImageAPI:
     def test_delete_image_requires_admin(self, client, regular_user):
         """Test that delete_image API requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/admin/api/delete_image/1')
@@ -508,7 +508,7 @@ class TestDeleteImageAPI:
     def test_delete_image_not_found(self, client, admin_user, db_session):
         """Test deleting non-existent image."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/admin/api/delete_image/99999')
@@ -521,7 +521,7 @@ class TestDeleteImageAPI:
     def test_delete_image_success_not_downloaded(self, client, admin_user, db_session, sample_library, sample_game):
         """Test successfully deleting a non-downloaded image."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create pending image
@@ -551,7 +551,7 @@ class TestDeleteImageAPI:
     def test_delete_image_success_with_file_removal(self, client, admin_user, db_session, sample_library, sample_game):
         """Test successfully deleting a downloaded image with file removal."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create downloaded image
@@ -586,7 +586,7 @@ class TestDeleteImageAPI:
     def test_delete_image_handles_exception(self, client, admin_user, db_session, sample_library, sample_game):
         """Test delete_image handles database exceptions."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Create image

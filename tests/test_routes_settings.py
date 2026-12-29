@@ -162,7 +162,7 @@ class TestSettingsProfileEdit:
         mock_render.return_value = 'rendered template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/settings_profile_edit')
@@ -182,7 +182,7 @@ class TestSettingsProfileEdit:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_settings.EditProfileForm') as mock_form_class:
@@ -200,7 +200,7 @@ class TestSettingsProfileEdit:
     def test_post_with_valid_image_upload(self, client, test_user, db_session):
         """Test POST request with valid image upload."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         # Test basic form submission without file - this validates the route works
@@ -218,7 +218,7 @@ class TestSettingsProfileEdit:
     def test_post_with_gif_preserves_animation(self, client, test_user, db_session):
         """Test POST request with GIF handling logic."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         # Test that the route correctly handles form validation
@@ -236,7 +236,7 @@ class TestSettingsProfileEdit:
     def test_post_file_size_limit_exceeded(self, client, test_user):
         """Test POST request with file exceeding size limit."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_settings.EditProfileForm') as mock_form_class:
@@ -260,7 +260,7 @@ class TestSettingsProfileEdit:
     def test_post_directory_creation_error(self, client, test_user):
         """Test POST request with directory creation error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_settings.EditProfileForm') as mock_form_class:
@@ -287,7 +287,7 @@ class TestSettingsProfileEdit:
     def test_post_database_commit_error(self, client, test_user, db_session):
         """Test POST request with database commit error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_settings.EditProfileForm') as mock_form_class:
@@ -306,7 +306,7 @@ class TestSettingsProfileEdit:
     def test_post_form_validation_failed(self, client, test_user):
         """Test POST request with form validation failure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_settings.EditProfileForm') as mock_form_class:
@@ -342,7 +342,7 @@ class TestSettingsProfileView:
         mock_render.return_value = 'rendered template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/settings_profile_view')
@@ -373,7 +373,7 @@ class TestAccountPasswordChange:
         mock_render.return_value = 'rendered template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/settings_password')
@@ -389,7 +389,7 @@ class TestAccountPasswordChange:
     def test_post_password_change_success(self, client, test_user, db_session):
         """Test successful password change."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         form_data = {
@@ -397,10 +397,11 @@ class TestAccountPasswordChange:
             'confirm_password': 'newpassword123'
         }
         
-        with patch('sharewarez.routes_settings.UserPasswordForm') as mock_form_class:
+        with patch('sharewarez.routes_settings.ChangePasswordForm') as mock_form_class:
             mock_form = MagicMock()
             mock_form.validate_on_submit.return_value = True
             mock_form.password.data = 'newpassword123'
+            mock_form.current_password.data = 'testpassword123'
             mock_form_class.return_value = mock_form
             
             with patch('sharewarez.routes_settings.flash') as mock_flash:
@@ -412,7 +413,7 @@ class TestAccountPasswordChange:
     def test_post_password_change_database_error(self, client, test_user, db_session):
         """Test password change with database error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         form_data = {
@@ -420,10 +421,11 @@ class TestAccountPasswordChange:
             'confirm_password': 'newpassword123'
         }
         
-        with patch('sharewarez.routes_settings.UserPasswordForm') as mock_form_class:
+        with patch('sharewarez.routes_settings.ChangePasswordForm') as mock_form_class:
             mock_form = MagicMock()
             mock_form.validate_on_submit.return_value = True
             mock_form.password.data = 'newpassword123'
+            mock_form.current_password.data = 'testpassword123'
             mock_form_class.return_value = mock_form
             
             with patch('sharewarez.routes_settings.db.session.commit', side_effect=Exception('Database error')):
@@ -449,7 +451,7 @@ class TestSettingsPanel:
         mock_render.return_value = 'rendered template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/settings_panel')
@@ -467,7 +469,7 @@ class TestSettingsPanel:
         assert test_user.preferences is None
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         form_data = {
@@ -504,7 +506,7 @@ class TestSettingsPanel:
     def test_post_settings_panel_update_existing_preferences(self, client, test_user, test_user_preference, db_session):
         """Test POST request updating existing user preferences."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         form_data = {
@@ -539,7 +541,7 @@ class TestSettingsPanel:
     def test_post_settings_panel_default_theme_handling(self, client, test_user, db_session):
         """Test POST request with default theme selection."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         form_data = {
@@ -576,7 +578,7 @@ class TestSettingsPanel:
     def test_post_settings_panel_database_error(self, client, test_user, db_session):
         """Test POST request with database error."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         form_data = {
@@ -606,7 +608,7 @@ class TestSettingsPanel:
     def test_post_settings_panel_form_validation_failed(self, client, test_user):
         """Test POST request with form validation failure."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_settings.UserPreferencesForm') as mock_form_class:

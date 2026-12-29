@@ -51,7 +51,7 @@ class TestAdminHelpRoute:
     def test_admin_help_requires_admin(self, client, regular_user):
         """Test that admin help page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/help')
@@ -61,7 +61,7 @@ class TestAdminHelpRoute:
     def test_admin_help_admin_access(self, client, admin_user):
         """Test that admin can access help page."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/help')
@@ -70,7 +70,7 @@ class TestAdminHelpRoute:
     def test_admin_help_renders_template(self, client, admin_user):
         """Test that admin help page renders the correct template."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/help')
@@ -82,7 +82,7 @@ class TestAdminHelpRoute:
     def test_admin_help_content_type(self, client, admin_user):
         """Test that admin help page returns HTML content."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/help')
@@ -92,7 +92,7 @@ class TestAdminHelpRoute:
     def test_admin_help_no_side_effects(self, client, admin_user):
         """Test that accessing help page has no side effects."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Make multiple requests to ensure no side effects
@@ -106,7 +106,7 @@ class TestAdminHelpRoute:
     def test_admin_help_template_rendering(self, client, admin_user):
         """Test that admin help page properly renders template content."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/help')
@@ -123,7 +123,7 @@ class TestAdminHelpRoute:
     def test_admin_help_get_method_only(self, client, admin_user):
         """Test that admin help only accepts GET requests."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # GET should work
@@ -152,7 +152,7 @@ class TestAdminHelpRoute:
     def test_admin_help_consistent_response(self, client, admin_user):
         """Test that admin help page returns consistent responses."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         responses = []
@@ -171,7 +171,7 @@ class TestAdminHelpRoute:
     def test_admin_help_security_headers(self, client, admin_user):
         """Test that admin help page includes appropriate security considerations."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/help')

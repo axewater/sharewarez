@@ -215,7 +215,7 @@ class TestSystemLogsRoute:
     def test_system_logs_requires_admin(self, client, regular_user):
         """Test that system logs page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs')
@@ -224,7 +224,7 @@ class TestSystemLogsRoute:
     def test_system_logs_get_success(self, client, admin_user, sample_system_events):
         """Test successful GET request to system logs."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs')
@@ -234,7 +234,7 @@ class TestSystemLogsRoute:
     def test_system_logs_pagination(self, client, admin_user, sample_system_events):
         """Test pagination parameters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs?page=1&per_page=2')
@@ -243,7 +243,7 @@ class TestSystemLogsRoute:
     def test_system_logs_event_type_filter(self, client, admin_user, sample_system_events):
         """Test filtering by event type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs?event_type=admin_action')
@@ -252,7 +252,7 @@ class TestSystemLogsRoute:
     def test_system_logs_event_level_filter(self, client, admin_user, sample_system_events):
         """Test filtering by event level."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs?event_level=error')
@@ -261,7 +261,7 @@ class TestSystemLogsRoute:
     def test_system_logs_date_filter(self, client, admin_user, sample_system_events):
         """Test filtering by date range."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         yesterday = (datetime.now() - timedelta(days=1)).strftime(DATE_FORMAT)
@@ -271,7 +271,7 @@ class TestSystemLogsRoute:
     def test_system_logs_date_to_filter(self, client, admin_user, sample_system_events):
         """Test filtering by end date."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         yesterday = (datetime.now() - timedelta(days=1)).strftime(DATE_FORMAT)
@@ -281,7 +281,7 @@ class TestSystemLogsRoute:
     def test_system_logs_date_range_filter(self, client, admin_user, sample_system_events):
         """Test filtering by date range (both from and to)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         yesterday = (datetime.now() - timedelta(days=1)).strftime(DATE_FORMAT)
@@ -292,7 +292,7 @@ class TestSystemLogsRoute:
     def test_system_logs_invalid_date_filter(self, client, admin_user, sample_system_events):
         """Test with invalid date filter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs?date_from=invalid-date')
@@ -301,7 +301,7 @@ class TestSystemLogsRoute:
     def test_system_logs_excessive_per_page(self, client, admin_user, sample_system_events):
         """Test with excessive per_page parameter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/system_logs?per_page=500')
@@ -320,7 +320,7 @@ class TestDiscoverySectionsRoute:
     def test_discovery_sections_requires_admin(self, client, regular_user):
         """Test that discovery sections page requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discovery_sections')
@@ -329,7 +329,7 @@ class TestDiscoverySectionsRoute:
     def test_discovery_sections_get_success(self, client, admin_user, sample_discovery_sections):
         """Test successful GET request to discovery sections."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/admin/discovery_sections')
@@ -351,7 +351,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_requires_admin(self, client, regular_user):
         """Test that API requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         data = {'sections': [{'id': 1, 'order': 1}]}
@@ -363,7 +363,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_success(self, mock_log, client, admin_user, sample_discovery_sections, db_session):
         """Test successful section order update."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Get section IDs
@@ -393,7 +393,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_empty_json(self, client, admin_user):
         """Test API with empty JSON data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Send request with empty JSON object
@@ -407,7 +407,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_no_content_type(self, client, admin_user):
         """Test API with no content type (Flask raises 415 -> caught as 500)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Send request with no content type - Flask raises 415 error for get_json()
@@ -420,7 +420,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_missing_sections(self, client, admin_user):
         """Test API with missing sections field."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'other_field': 'value'}
@@ -435,7 +435,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_invalid_sections_type(self, client, admin_user):
         """Test API with invalid sections type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'sections': 'not_an_array'}
@@ -450,7 +450,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_invalid_section_data(self, client, admin_user):
         """Test API with invalid section data format."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'sections': [{'invalid': 'data'}]}
@@ -465,7 +465,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_invalid_id_type(self, client, admin_user):
         """Test API with invalid section ID type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'sections': [{'id': 'not_an_int', 'order': 1}]}
@@ -480,7 +480,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_negative_order(self, client, admin_user):
         """Test API with negative display order."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'sections': [{'id': 1, 'order': -1}]}
@@ -495,7 +495,7 @@ class TestUpdateSectionOrderAPI:
     def test_update_section_order_nonexistent_section(self, client, admin_user):
         """Test API with nonexistent section ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'sections': [{'id': 99999, 'order': 1}]}
@@ -521,7 +521,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_requires_admin(self, client, regular_user):
         """Test that API requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         data = {'section_id': 1, 'is_visible': True}
@@ -533,7 +533,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_success(self, mock_log, client, admin_user, sample_discovery_sections, db_session):
         """Test successful section visibility update."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         section = sample_discovery_sections[0]
@@ -558,7 +558,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_empty_json(self, client, admin_user):
         """Test API with empty JSON data."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/api/discovery_sections/visibility',
@@ -571,7 +571,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_no_content_type(self, client, admin_user):
         """Test API with no content type (Flask raises 415 -> caught as 500)."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/admin/api/discovery_sections/visibility')
@@ -583,7 +583,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_missing_field(self, client, admin_user):
         """Test API with missing required field."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'section_id': 1}  # Missing is_visible
@@ -598,7 +598,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_invalid_section_id(self, client, admin_user):
         """Test API with invalid section ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'section_id': 'not_an_int', 'is_visible': True}
@@ -613,7 +613,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_invalid_boolean(self, client, admin_user):
         """Test API with invalid is_visible type."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'section_id': 1, 'is_visible': 'not_a_boolean'}
@@ -628,7 +628,7 @@ class TestUpdateSectionVisibilityAPI:
     def test_update_section_visibility_nonexistent_section(self, client, admin_user):
         """Test API with nonexistent section ID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         data = {'section_id': 99999, 'is_visible': True}
@@ -648,7 +648,7 @@ class TestSystemIntegration:
     def test_complete_section_management_workflow(self, mock_log, client, admin_user, sample_discovery_sections, db_session):
         """Test complete workflow of managing discovery sections."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Step 1: View sections page
@@ -700,7 +700,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_requires_admin(self, client, regular_user):
         """Test that API requires admin role."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.delete('/admin/api/system_logs/clear')
@@ -709,7 +709,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_success(self, client, admin_user, sample_system_events, db_session):
         """Test successful log clearing."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Verify we have logs before clearing
@@ -740,7 +740,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_empty_database(self, mock_log, client, admin_user, db_session):
         """Test clearing logs when database is already empty."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Clear any existing logs first
@@ -767,7 +767,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_database_error(self, mock_log, client, admin_user, sample_system_events, db_session):
         """Test error handling when database operation fails."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Simulate a database error by mocking the delete operation more specifically
@@ -801,7 +801,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_wrong_method(self, client, admin_user):
         """Test that endpoint only accepts DELETE method."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Try with GET
@@ -820,7 +820,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_includes_user_details(self, mock_log, client, admin_user, sample_system_events, db_session):
         """Test that the log entry includes proper user details."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         initial_count = db_session.query(SystemEvents).count()
@@ -840,7 +840,7 @@ class TestClearSystemLogsAPI:
     def test_clear_logs_audit_persistence(self, client, admin_user, sample_system_events, db_session):
         """Test that the audit log persists after clearing."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         initial_count = db_session.query(SystemEvents).count()
@@ -866,7 +866,7 @@ class TestSystemIntegrationExtended:
     def test_system_logs_with_multiple_filters(self, client, admin_user, sample_system_events):
         """Test system logs with multiple filters applied."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Apply multiple filters
@@ -888,7 +888,7 @@ class TestSystemIntegrationExtended:
     def test_error_handling_with_database_rollback(self, mock_log, client, admin_user, sample_discovery_sections, db_session):
         """Test that database errors are handled properly with rollback."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         # Use an existing section to avoid 404 error

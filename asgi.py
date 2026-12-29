@@ -11,7 +11,7 @@ import uuid
 from asgiref.wsgi import WsgiToAsgi
 
 from sharewarez import create_app, db
-from sharewarez.models import DownloadRequest, Game
+from sharewarez.models import DownloadRequest, Game, User
 from sharewarez.async_streaming import create_async_streaming_response, async_generate_zipstream_response
 from sharewarez.utils.security import is_safe_path, get_allowed_base_directories
 from sharewarez.utils.event_logging import log_system_event
@@ -260,10 +260,13 @@ class LazyASGIApp:
                 
                 if session_data:
                     # Extract user_id from session data (Flask-Login stores it as '_user_id')
-                    user_id = session_data.get('_user_id')
+                    session_id = session_data.get('_user_id')
                     
-                    if user_id:
-                        return int(user_id)
+                    if session_id:
+                        # Same check as Flask-Login's user loader, so sessions
+                        # ended by a password change cannot download either
+                        user = User.load_from_session_id(session_id)
+                        return user.id if user else None
                     
                 return None
                 

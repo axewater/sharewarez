@@ -120,7 +120,7 @@ class TestManageInvitesAuthentication:
     def test_non_admin_get_redirects(self, client, regular_user):
         """Test that non-admin users are redirected when accessing GET."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/manage_invites')
@@ -129,7 +129,7 @@ class TestManageInvitesAuthentication:
     def test_non_admin_post_redirects(self, client, regular_user):
         """Test that non-admin users are redirected when accessing POST."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -148,7 +148,7 @@ class TestManageInvitesGet:
         mock_render.return_value = 'mocked_template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/manage_invites')
@@ -168,7 +168,7 @@ class TestManageInvitesGet:
         mock_render.return_value = 'mocked_template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/manage_invites')
@@ -186,7 +186,7 @@ class TestManageInvitesGet:
         mock_render.return_value = 'mocked_template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/manage_invites')
@@ -214,7 +214,7 @@ class TestManageInvitesGet:
         mock_render.return_value = 'mocked_template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.get('/admin/manage_invites')
@@ -232,7 +232,7 @@ class TestManageInvitesPost:
         original_quota = regular_user.invite_quota
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -252,7 +252,7 @@ class TestManageInvitesPost:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -270,7 +270,7 @@ class TestManageInvitesPost:
         original_quota = regular_user.invite_quota
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -288,7 +288,7 @@ class TestManageInvitesPost:
         fake_user_id = str(uuid4())
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -303,7 +303,7 @@ class TestManageInvitesPost:
         original_quota = regular_user.invite_quota
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -319,7 +319,7 @@ class TestManageInvitesPost:
     def test_admin_cannot_exceed_invite_limits(self, client, admin_user, regular_user):
         """Test admin cannot add more than 1000 invites at once."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -333,7 +333,7 @@ class TestManageInvitesPost:
     def test_admin_cannot_reduce_invites_too_much(self, client, admin_user, regular_user):
         """Test admin cannot reduce invites by more than 1000 at once."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -347,7 +347,7 @@ class TestManageInvitesPost:
     def test_invalid_uuid_format_rejected(self, client, admin_user):
         """Test that invalid UUID format for user_id is rejected."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         response = client.post('/admin/manage_invites', data={
@@ -365,7 +365,7 @@ class TestManageInvitesEdgeCases:
     def test_missing_user_id_field(self, client, admin_user):
         """Test POST request with missing user_id field."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Missing user_id should still work since request.form.get() returns None
@@ -380,7 +380,7 @@ class TestManageInvitesEdgeCases:
     def test_missing_invites_number_field(self, client, admin_user, regular_user):
         """Test POST request with missing invites_number field defaults to 0."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         original_quota = regular_user.invite_quota
@@ -399,7 +399,7 @@ class TestManageInvitesEdgeCases:
     def test_non_numeric_invites_number(self, client, admin_user, regular_user):
         """Test POST request with non-numeric invites_number shows error and redirects."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # This will now be handled gracefully with error message and redirect
@@ -414,7 +414,7 @@ class TestManageInvitesEdgeCases:
     def test_empty_invites_number(self, client, admin_user, regular_user):
         """Test POST request with empty invites_number defaults to 0."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         original_quota = regular_user.invite_quota
@@ -437,7 +437,7 @@ class TestManageInvitesEdgeCases:
         mock_render.return_value = 'mocked_template'
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Mock the select function to throw an exception
@@ -457,7 +457,7 @@ class TestManageInvitesEdgeCases:
     def test_database_error_handling_post(self, client, admin_user, regular_user, monkeypatch):
         """Test that database errors in POST request are handled gracefully."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
 
         # Mock the select function to throw an exception during user lookup

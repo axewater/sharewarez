@@ -9,7 +9,7 @@ from sharewarez.models import DownloadRequest, Game, User
 def authenticate_user(client, user):
     """Helper function to authenticate a user in the test session."""
     with client.session_transaction() as session:
-        session['_user_id'] = str(user.id)
+        session['_user_id'] = user.get_id()
         session['_fresh'] = True
 
 

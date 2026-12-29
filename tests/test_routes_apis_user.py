@@ -91,7 +91,7 @@ class TestCurrentUserRoleEndpoint:
     def test_current_user_role_regular_user(self, client, regular_user):
         """Test that regular user gets correct role returned."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/current_user_role')
@@ -103,7 +103,7 @@ class TestCurrentUserRoleEndpoint:
     def test_current_user_role_admin_user(self, client, admin_user):
         """Test that admin user gets correct role returned."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/api/current_user_role')
@@ -125,7 +125,7 @@ class TestCheckUsernameEndpoint:
     def test_check_username_missing_parameter(self, client, regular_user):
         """Test check_username with missing username parameter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/check_username', json={})
@@ -138,7 +138,7 @@ class TestCheckUsernameEndpoint:
     def test_check_username_exists(self, client, regular_user):
         """Test check_username with existing username."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/check_username', 
@@ -151,7 +151,7 @@ class TestCheckUsernameEndpoint:
     def test_check_username_not_exists(self, client, regular_user):
         """Test check_username with non-existing username."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.post('/api/check_username', 
@@ -164,7 +164,7 @@ class TestCheckUsernameEndpoint:
     def test_check_username_case_insensitive(self, client, regular_user):
         """Test check_username is case insensitive."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Test uppercase version of existing username
@@ -187,7 +187,7 @@ class TestCheckFavoriteEndpoint:
     def test_check_favorite_game_not_found(self, client, regular_user):
         """Test check_favorite with non-existent game UUID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         fake_uuid = str(uuid4())
@@ -201,7 +201,7 @@ class TestCheckFavoriteEndpoint:
     def test_check_favorite_not_favorited(self, client, regular_user, sample_game):
         """Test check_favorite when game is not in user's favorites."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/check_favorite/{sample_game.uuid}')
@@ -217,7 +217,7 @@ class TestCheckFavoriteEndpoint:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         response = client.get(f'/api/check_favorite/{sample_game.uuid}')
@@ -238,7 +238,7 @@ class TestToggleFavoriteEndpoint:
     def test_toggle_favorite_game_not_found(self, client, regular_user):
         """Test toggle_favorite with non-existent game UUID."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         fake_uuid = str(uuid4())
@@ -252,7 +252,7 @@ class TestToggleFavoriteEndpoint:
     def test_toggle_favorite_add_to_favorites(self, client, regular_user, sample_game, db_session):
         """Test toggle_favorite adding a game to favorites."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Ensure game is not in favorites initially
@@ -276,7 +276,7 @@ class TestToggleFavoriteEndpoint:
         db_session.commit()
         
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Ensure game is in favorites initially
@@ -296,7 +296,7 @@ class TestToggleFavoriteEndpoint:
     def test_toggle_favorite_multiple_toggles(self, client, regular_user, sample_game, db_session):
         """Test toggle_favorite behavior with multiple toggles."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(regular_user.id)
+            sess['_user_id'] = regular_user.get_id()
             sess['_fresh'] = True
         
         # Initially not favorited

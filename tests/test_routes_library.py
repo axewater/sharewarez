@@ -128,7 +128,7 @@ class TestLibraryBlueprint:
     def test_libraries_route_requires_admin(self, client, test_user):
         """Test that the libraries route requires admin privileges."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/libraries')
@@ -137,7 +137,7 @@ class TestLibraryBlueprint:
     def test_libraries_route_success_admin(self, client, admin_user, test_library, db_session):
         """Test successful access to libraries route as admin."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(admin_user.id)
+            sess['_user_id'] = admin_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_library.render_template') as mock_render:
@@ -160,7 +160,7 @@ class TestLibraryBlueprint:
     def test_library_route_creates_default_preferences(self, client, test_user, db_session):
         """Test that library route creates default preferences if none exist."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         # Ensure user has no preferences initially
@@ -180,7 +180,7 @@ class TestLibraryBlueprint:
     def test_library_route_uses_existing_preferences(self, client, test_user, test_user_preference, db_session):
         """Test that library route uses existing user preferences."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_library.get_games') as mock_get_games:
@@ -198,7 +198,7 @@ class TestLibraryBlueprint:
     def test_library_route_with_library_uuid_filter(self, client, test_user, test_library, db_session):
         """Test library route with library_uuid filter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_library.get_games') as mock_get_games:
@@ -214,7 +214,7 @@ class TestLibraryBlueprint:
     def test_library_route_with_library_name_filter(self, client, test_user, test_library, db_session):
         """Test library route with library_name filter."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         with patch('sharewarez.routes_library.get_games') as mock_get_games:
@@ -230,7 +230,7 @@ class TestLibraryBlueprint:
     def test_library_route_with_invalid_library_name(self, client, test_user, db_session):
         """Test library route with invalid library_name."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         response = client.get('/library?library_name=NonExistentLibrary')
@@ -239,7 +239,7 @@ class TestLibraryBlueprint:
     def test_library_route_with_filters(self, client, test_user, db_session):
         """Test library route with various filters."""
         with client.session_transaction() as sess:
-            sess['_user_id'] = str(test_user.id)
+            sess['_user_id'] = test_user.get_id()
             sess['_fresh'] = True
         
         query_params = {
